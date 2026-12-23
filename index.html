@@ -8,12 +8,17 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="The papers behind portfolio allocation and position sizing">
 <meta property="og:description" content="Nine of the most cited papers on portfolio allocation and position sizing, from Markowitz and Kelly to risk parity, each with its equations and a model you can move.">
-<meta property="og:url" content="https://jefersolitario.github.io/Interactive-explainer-/">
+<meta property="og:url" content="https://jefersolitario.github.io/interactive-explainer/">
 <meta name="claude:search" content="An interactive reading list of the most cited papers on portfolio allocation and position sizing: Markowitz, Kelly, Merton, Black-Litterman, Ledoit-Wolf, conditional value-at-risk, risk parity and drawdown control. Each paper has a small model with sliders and animated charts, typeset equations with every symbol defined, and full references with DOI links and citation counts. A journal-style explainer for traders and students of quantitative finance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.10/katex.min.css">
+<script>
+const VIEWS=["overview", "markowitz", "kelly", "merton", "estimation", "black-litterman", "shrinkage", "cvar", "risk-parity", "drawdown", "more", "all"];
+const viewOf=h=>VIEWS.includes(h)?h:'overview';
+document.documentElement.dataset.view=viewOf(location.hash.slice(1));
+</script>
 <style>
 :root{/* plan: journal offprints with working models; an italic year numeral marks each paper; one citation ruler on a common scale; figures sit on white cards */
 --plane:#eef1f4;--card:#ffffff;--ink:#17212b;--muted:#5a6672;--rule:#d3dae1;--accent:#1b4f8f;--s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#e7e7e7;--axis:#c2c2c2;--tick:#666666;
@@ -34,11 +39,65 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 .eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:16px 0 10px;padding:2px 0 2px 14px;border-left:3px solid var(--accent)}.eqn{min-width:0;overflow-x:auto;overflow-y:hidden;padding:9px 0;font:14px/1.6 var(--mono)}.eqn .katex-display{margin:0}.eqn .katex{font-size:1.15rem}.eqno{font:13px var(--mono);color:var(--muted)}
 .wl{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px 17px}.where{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px 17px;font-size:14.5px;line-height:1.5;max-width:64ch}.where dt{justify-self:end;white-space:nowrap}.where dd{margin:0;color:var(--muted)}.m{white-space:nowrap}.m .katex,.where .katex{font-size:1.08em}
 .take{border-top:1px solid var(--rule);padding-top:12px}.lbl{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+html[data-view] .view{display:none}
+html[data-view="overview"] #overview,
+html[data-view="markowitz"] #markowitz,
+html[data-view="kelly"] #kelly,
+html[data-view="merton"] #merton,
+html[data-view="estimation"] #estimation,
+html[data-view="black-litterman"] #black-litterman,
+html[data-view="shrinkage"] #shrinkage,
+html[data-view="cvar"] #cvar,
+html[data-view="risk-parity"] #risk-parity,
+html[data-view="drawdown"] #drawdown,
+html[data-view="more"] #more,
+html[data-view="all"] .view{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<style>
+.bar-top{display:none;position:sticky;top:0;z-index:5;background:var(--plane);border-bottom:1px solid var(--rule)}html[data-view] .bar-top{display:block}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;max-width:720px;margin:0 auto;padding:10px 16px}
+.pick label{font:500 13px var(--body);color:var(--muted)}
+.pick .sel{position:relative;min-width:0}.pick .sel::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;margin-top:-7px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.pick select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;font:500 16px/1.3 var(--body);color:var(--ink);background:var(--card);border:1px solid var(--axis);border-radius:8px;padding:8px 38px 8px 12px;text-overflow:ellipsis;cursor:pointer}
+.pick select:hover{border-color:var(--accent)}.pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.pick option,.pick optgroup{background:var(--card);color:var(--ink)}
+@media (max-width:560px){.pick{grid-template-columns:minmax(0,1fr)}.pick label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.pager{display:none;grid-template-columns:1fr 1fr;gap:12px;margin:48px 0 0;border-top:1px solid var(--rule);padding-top:16px}html[data-view]:not([data-view="all"]) .pager{display:grid}
+.pager a{display:block;min-width:0;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;line-height:1.35;padding:6px 0}.pager a:hover{color:var(--accent)}.pager a span{display:block;font:12px var(--mono);color:var(--muted);margin-bottom:2px}.pager a.nx{grid-column:2;text-align:right}.pager a[hidden]{display:none}
+</style>
+<nav class="bar-top" aria-label="Choose a model">
+  <div class="pick">
+    <label for="view">Model</label>
+    <div class="sel"><select id="view">
+      <option value="overview">Overview and citation ranking</option>
+      <optgroup label="What to hold">
+        <option value="markowitz">Efficient frontier · Markowitz 1952</option>
+      </optgroup>
+      <optgroup label="How much to bet">
+        <option value="kelly">Bet size · Kelly 1956</option>
+        <option value="merton">Constant share · Merton 1969</option>
+      </optgroup>
+      <optgroup label="When the inputs are estimates">
+        <option value="estimation">Optimizer vs equal split · DeMiguel 2009</option>
+        <option value="black-litterman">Market plus views · Black–Litterman 1992</option>
+        <option value="shrinkage">Covariance shrinkage · Ledoit–Wolf 2004</option>
+      </optgroup>
+      <optgroup label="Sizing by risk and losses">
+        <option value="cvar">Tail risk · Rockafellar–Uryasev 2000</option>
+        <option value="risk-parity">Equal risk · Maillard 2010</option>
+        <option value="drawdown">Drawdown limit · Grossman–Zhou 1993</option>
+      </optgroup>
+      <optgroup label="More">
+        <option value="more">Also highly cited</option>
+        <option value="all">Show everything on one page</option>
+      </optgroup>
+    </select></div>
+  </div>
+</nav>
 <main>
+<div class="view" id="overview">
 
 <style>
 .top .eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
@@ -55,20 +114,21 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 <header class="top">
   <p class="eyebrow">Reading list with working models</p>
   <h1>The papers behind portfolio allocation and position sizing</h1>
-  <p class="lede">Nine ideas from the most cited work on how to split capital and how big to bet. Each one comes with its equations, every symbol defined, and a model you can move.</p>
+  <p class="lede">Nine ideas from the most cited work on how to split capital and how big to bet. Each one comes with its equations, every symbol defined, and a model you can move. Pick one from the menu above.</p>
 </header>
 
 <div class="fig" id="ranking">
   <p class="figh">Citations of each paper, OpenAlex, 19 December 2026</p>
   <ol class="rank" id="rank"></ol>
   <div class="key"><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>has a model on this page</span><span><i class="d" style="--c:transparent;border:1.5px solid var(--axis);border-radius:2px"></i>listed for context</span></div>
-  <p class="cap">OpenAlex counts moved a lot in recent weeks as duplicate records were merged: Markowitz (1952) showed 19,656 on 9 November and 38,265 today. Google Scholar counts are usually higher. Treat the order as approximate. Tap a row to jump to the paper.</p>
+  <p class="cap">OpenAlex counts moved a lot in recent weeks as duplicate records were merged: Markowitz (1952) showed 19,656 on 9 November and 38,265 today. Google Scholar counts are usually higher. Treat the order as approximate. Tap a row to open the paper.</p>
 </div>
 
 <p>Start with Markowitz for what to hold. Kelly and Merton answer how much. The next three explain why the textbook answer fails on real data and how to repair it. The last three size by risk and by losses.</p>
+</div>
 
 <style>
-.paper{margin-top:68px;position:relative;scroll-margin-top:16px}
+.paper{margin-top:68px;position:relative;scroll-margin-top:76px}html[data-view]:not([data-view="all"]) .paper{margin-top:14px}.paper h2:focus{outline:none}
 .paper .yr{font:italic 400 46px/1 var(--display);color:var(--accent);margin:0 0 6px;letter-spacing:-.01em}
 .paper h2{font-size:clamp(24px,5.4vw,31px);line-height:1.15}
 .paper .by{font-size:14px;color:var(--muted);margin:8px 0 0}
@@ -80,7 +140,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </style>
 
 <!-- 1 -->
-<section class="paper" id="markowitz">
+<section class="paper view" id="markowitz">
   <p class="yr">1952</p>
   <h2>Diversification has a frontier</h2>
   <p class="by">Harry Markowitz, “Portfolio selection”. With Tobin (1958).</p>
@@ -111,12 +171,12 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
     </dl>
     <p class="cap">Illustrative numbers. Steady asset: 4% return, 7% volatility. Risky asset: 9% return, 18% volatility. Cash pays 2%.</p>
   </div>
-  <p class="take"><b>For sizing.</b> Correlation is an input as important as volatility. Lower it and the curve bends left: the same return costs less risk. The catch is that the method needs expected returns and covariances, and nobody knows them. Three of the papers below exist because of that.</p>
+  <p class="take"><b>For sizing.</b> Correlation is an input as important as volatility. Lower it and the curve bends left: the same return costs less risk. The catch is that the method needs expected returns and covariances, and nobody knows them. Three of the other papers here exist because of that.</p>
   <p class="lbl">Papers</p><ul class="refs" data-sec="markowitz"></ul>
 </section>
 
 <!-- 2 -->
-<section class="paper" id="kelly">
+<section class="paper view" id="kelly">
   <p class="yr">1956</p>
   <h2>Bet the fraction that makes capital grow fastest</h2>
   <p class="by">John L. Kelly Jr., “A new interpretation of information rate”. With Thorp (2006).</p>
@@ -151,7 +211,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 3 -->
-<section class="paper" id="merton">
+<section class="paper view" id="merton">
   <p class="yr">1969</p>
   <h2>A constant share, whatever the horizon</h2>
   <p class="by">Robert C. Merton, “Lifetime portfolio selection under uncertainty: the continuous-time case”. With Samuelson (1969) and Merton (1971).</p>
@@ -184,7 +244,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 4 -->
-<section class="paper" id="estimation">
+<section class="paper view" id="estimation">
   <p class="yr">2009</p>
   <h2>With estimated inputs, the optimizer loses to an equal split</h2>
   <p class="by">Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, “Optimal versus naive diversification”. With Michaud (1989) and Chopra and Ziemba (1993).</p>
@@ -221,7 +281,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 5 -->
-<section class="paper" id="black-litterman">
+<section class="paper view" id="black-litterman">
   <p class="yr">1992</p>
   <h2>Start from the market, tilt by your views</h2>
   <p class="by">Fischer Black and Robert Litterman, “Global portfolio optimization”.</p>
@@ -253,7 +313,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 6 -->
-<section class="paper" id="shrinkage">
+<section class="paper view" id="shrinkage">
   <p class="yr">2004</p>
   <h2>Shrink the covariance matrix</h2>
   <p class="by">Olivier Ledoit and Michael Wolf, “A well-conditioned estimator for large-dimensional covariance matrices”. With Ledoit and Wolf (2003) and Jagannathan and Ma (2003).</p>
@@ -287,7 +347,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 7 -->
-<section class="paper" id="cvar">
+<section class="paper view" id="cvar">
   <p class="yr">2000</p>
   <h2>Size to the tail, with a measure you can optimize</h2>
   <p class="by">R. Tyrrell Rockafellar and Stanislav Uryasev, “Optimization of conditional value-at-risk”. With Artzner, Delbaen, Eber and Heath (1999).</p>
@@ -327,7 +387,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 .rp .row{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
 .rp .bar{display:flex;gap:2px;height:22px;min-width:0}.rp .bar b{flex:1 1 0;min-width:0;background:var(--c);border-radius:3px;color:#fff;font:500 11px/22px var(--mono);text-align:center;overflow:hidden;white-space:nowrap;transition:flex-grow .35s ease}
 </style>
-<section class="paper" id="risk-parity">
+<section class="paper view" id="risk-parity">
   <p class="yr">2010</p>
   <h2>Give every position the same share of the risk</h2>
   <p class="by">Sébastien Maillard, Thierry Roncalli and Jérôme Teiletche, “The properties of equally weighted risk contribution portfolios”. With López de Prado (2016).</p>
@@ -357,7 +417,7 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
 </section>
 
 <!-- 9 -->
-<section class="paper" id="drawdown">
+<section class="paper view" id="drawdown">
   <p class="yr">1993</p>
   <h2>Cut the position as the drawdown grows</h2>
   <p class="by">Sanford Grossman and Zhongquan Zhou, “Optimal investment strategies for controlling drawdowns”. With Chekhlov, Uryasev and Zabarankin (2005) and Moreira and Muir (2017).</p>
@@ -391,12 +451,13 @@ p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focu
   <p class="lbl">Papers</p><ul class="refs" data-sec="drawdown"></ul>
 </section>
 
-<section class="paper" id="more">
+<section class="paper view" id="more">
   <h2>Also highly cited</h2>
   <p>Three more papers rank high in the citation list and belong on the shelf. Sharpe (1963) explains every stock’s co-movement with a single market factor, which made covariance estimation workable. Roy (1952), published the same year as Markowitz, chooses the portfolio least likely to fall below a disaster level. Konno and Yamazaki (1991) replace variance with mean absolute deviation, which turns the problem into a linear program.</p>
   <p class="lbl">Papers</p><ul class="refs" data-sec="more"></ul>
 </section>
 
+<nav class="pager" aria-label="Previous and next model"><a class="pv" id="pv" href="#overview"></a><a class="nx" id="nx" href="#markowitz"></a></nav>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.10/katex.min.js"></script>
@@ -541,7 +602,7 @@ function updK(){
   const p=S.kp/100,f=S.kf/100,fs=Math.max(0,2*p-1);$('o_kp').textContent=S.kp+'%';$('o_kf').textContent=S.kf+'%';kBuild();
   let lose=0;const dds=[];for(const a of kPaths){if(a[KT]<0)lose++;let mx=0,worst=0;for(let t=1;t<=KT;t++){if(a[t]>mx)mx=a[t];if(a[t]-mx<worst)worst=a[t]-mx}dds.push(1-10**worst)}dds.sort((x,y)=>x-y);
   $('kStar').textContent=fs>0?Math.round(fs*100)+'%':'no edge, 0%';$('kMult').textContent=fs>0?(f/fs).toFixed(1)+'× Kelly':S.kf+'%';
-  $('kGrow').textContent=sgn(kG(p,f)*100,2)+'%';$('kLose').textContent=lose+' of '+KN;$('kDD').textContent='−'+Math.round((dds[KN/2-1]+dds[KN/2])/2*100)+'%';
+  $('kGrow').textContent=sgn(kG(p,f)*100,2)+'%';$('kLose').textContent=lose+' of '+KN;const wf=(dds[KN/2-1]+dds[KN/2])/2*100;$('kDD').textContent=wf>99.9?'over −99.9%':'−'+(wf>99?wf.toFixed(1):Math.round(wf))+'%';
   cancelAnimationFrame(raf.k);drawK();drawG()}
 function kSet(m){const fs=Math.max(0,2*S.kp/100-1);S.kf=Math.min(95,Math.round(fs*m*100));$('kf').value=S.kf;updK()}
 
@@ -697,6 +758,15 @@ function updD(newPath,animate){
   if(animate&&!RM.matches){cancelAnimationFrame(raf.d);const t0=performance.now(),f=now=>{const u=Math.min(1,(now-t0)/4200);drawD(u*DN);if(u<1)raf.d=requestAnimationFrame(f)};raf.d=requestAnimationFrame(f)}else{cancelAnimationFrame(raf.d);drawD()}}
 
 /* ---------- wiring ---------- */
+const TITLE=document.title,label=v=>$('view').querySelector(`option[value="${v}"]`).textContent;
+function show(v,moved){
+  document.documentElement.dataset.view=v;$('view').value=v;document.title=v==='overview'?TITLE:v==='all'?'All models · '+TITLE:label(v)+' · '+TITLE;
+  const i=VIEWS.indexOf(v),order=VIEWS.slice(0,-1),set=(a,w,t)=>{a.hidden=!w;if(w){a.href='#'+w;a.innerHTML='<span>'+t+'</span>';a.append(label(w))}};
+  set($('pv'),v==='all'?null:order[i-1],'← Previous');set($('nx'),v==='all'?null:order[i+1],'Next →');
+  if(eTimer&&v!=='estimation'&&v!=='all')eStop();
+  redrawAll();
+  if(moved){scrollTo({top:0,behavior:'instant'});if(document.activeElement!==$('view')){const h=document.querySelector('#'+(v==='all'?'overview':v)+' h1,#'+v+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+}
 const G={f:updF,k:updK,m:updM,e:eReset,b:updB,c:updC,r:updR,d:()=>updD(false,false)};
 function redrawAll(){drawF();drawK();drawG();drawM(mShown??1);if(eW)drawE(eW);drawE2();if(bShown)drawB(bShown.bl,bShown.nv);if(sh)drawS(S.sd/100);if(cDisp)drawC(cDisp);if(cCurve)drawC2();if(dRes)drawD()}
 function start(data){
@@ -711,6 +781,9 @@ function start(data){
   $('eAuto').onclick=()=>{if(eTimer){eStop();return}$('eAuto').setAttribute('aria-pressed','true');$('eAuto').textContent='Stop';eTimer=setInterval(()=>{eStep(true);if(eSh.length>=400)eStop()},480)};
   $('sLW').onclick=()=>{S.sd=Math.round(sh.lw*100);$('sd').value=S.sd;updS(false)};$('sNew').onclick=()=>{S.ss++;updS(true)};
   $('dPlay').onclick=()=>updD(false,true);$('dNew').onclick=()=>{S.ds++;updD(true,true)};
+  $('view').onchange=e=>{const v=e.target.value;if(location.hash.slice(1)!==v)location.hash=v;else show(v,true)};
+  addEventListener('hashchange',()=>show(viewOf(location.hash.slice(1)),true));
+  show(viewOf(location.hash.slice(1)),false);
   let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redrawAll,120)});
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
   new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
