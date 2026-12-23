@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Allocation and sizing papers</title>
+<meta name="description" content="Nine of the most cited papers on portfolio allocation and position sizing, from Markowitz and Kelly to risk parity, each with its equations and a model you can move.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The papers behind portfolio allocation and position sizing">
+<meta property="og:description" content="Nine of the most cited papers on portfolio allocation and position sizing, from Markowitz and Kelly to risk parity, each with its equations and a model you can move.">
+<meta property="og:url" content="https://jefersolitario.github.io/Interactive-explainer-/">
+<meta name="claude:search" content="An interactive reading list of the most cited papers on portfolio allocation and position sizing: Markowitz, Kelly, Merton, Black-Litterman, Ledoit-Wolf, conditional value-at-risk, risk parity and drawdown control. Each paper has a small model with sliders and animated charts, typeset equations with every symbol defined, and full references with DOI links and citation counts. A journal-style explainer for traders and students of quantitative finance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.10/katex.min.css">
+<style>
+:root{/* plan: journal offprints with working models; an italic year numeral marks each paper; one citation ruler on a common scale; figures sit on white cards */
+--plane:#eef1f4;--card:#ffffff;--ink:#17212b;--muted:#5a6672;--rule:#d3dae1;--accent:#1b4f8f;--s1:#257de0;--s2:#f47230;--s3:#00b894;--grid:#e7e7e7;--axis:#c2c2c2;--tick:#666666;
+--display:"Newsreader",Georgia,"Times New Roman",serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--plane:#0e1114;--card:#191919;--ink:#e8edf2;--muted:#9aa5b1;--rule:#2c343d;--accent:#8ab8f2;--s1:#338ced;--s2:#e76624;--s3:#00a888;--grid:#303030;--axis:#474747;--tick:#9c9c9c}}
+:root[data-theme="dark"]{color-scheme:dark;--plane:#0e1114;--card:#191919;--ink:#e8edf2;--muted:#9aa5b1;--rule:#2c343d;--accent:#8ab8f2;--s1:#338ced;--s2:#e76624;--s3:#00a888;--grid:#303030;--axis:#474747;--tick:#9c9c9c}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--plane);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:720px;margin:0 auto;padding:28px 16px 72px}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+p{margin:12px 0;max-width:66ch}a{color:var(--accent)}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fig{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px;margin:18px 0;min-width:0}
+.fig canvas{display:block;width:100%;height:250px}.fig .cap{font-size:13px;line-height:1.45;color:var(--muted);margin:10px 0 0;max-width:none}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 20px;margin-bottom:12px}.ctl label{display:grid;gap:2px;font-size:13px;color:var(--muted);min-width:0}.ctl span{display:flex;justify-content:space-between;gap:8px}.ctl output{font:500 13px var(--mono);color:var(--ink);white-space:nowrap}.ctl input{width:100%;margin:0;accent-color:var(--accent);height:28px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}button{font:500 13px var(--body);color:var(--ink);background:transparent;border:1px solid var(--axis);border-radius:6px;padding:7px 12px;cursor:pointer}button:hover{border-color:var(--accent);color:var(--accent)}button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:8px 0 0}.key i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px;background:var(--c)}.key i.d{width:9px;height:9px;border-radius:50%}.key i.h{background:transparent;border-top:2px dashed var(--c);height:0}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px 16px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--grid)}.out div{min-width:0}.out dt{font-size:12px;color:var(--muted);line-height:1.3}.out dd{margin:2px 0 0;font:500 16px var(--mono);font-variant-numeric:tabular-nums}
+.eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin:16px 0 10px;padding:2px 0 2px 14px;border-left:3px solid var(--accent)}.eqn{min-width:0;overflow-x:auto;overflow-y:hidden;padding:9px 0;font:14px/1.6 var(--mono)}.eqn .katex-display{margin:0}.eqn .katex{font-size:1.15rem}.eqno{font:13px var(--mono);color:var(--muted)}
+.wl{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px 17px}.where{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 16px 17px;font-size:14.5px;line-height:1.5;max-width:64ch}.where dt{justify-self:end;white-space:nowrap}.where dd{margin:0;color:var(--muted)}.m{white-space:nowrap}.m .katex,.where .katex{font-size:1.08em}
+.take{border-top:1px solid var(--rule);padding-top:12px}.lbl{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top .eyebrow{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.top h1{font-size:clamp(31px,7.2vw,50px);line-height:1.06;letter-spacing:-.015em}
+.top .lede{font-size:18px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.rank{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.rank a{display:grid;grid-template-columns:minmax(0,158px) 1fr auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);font-size:13px;line-height:1.25;padding:4px 0;min-width:0}
+.rank a:hover .who{color:var(--accent);text-decoration:underline}
+.rank .bar{height:10px;min-width:0}.rank .bar i{display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;background:var(--s1)}
+.rank a.ctx .bar i{background:transparent;border:1.5px solid var(--axis);border-left:0}
+.rank .n{font:12px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted);min-width:46px;text-align:right}
+.figh{font:600 15px var(--body);margin:0 0 10px}
+</style>
+<header class="top">
+  <p class="eyebrow">Reading list with working models</p>
+  <h1>The papers behind portfolio allocation and position sizing</h1>
+  <p class="lede">Nine ideas from the most cited work on how to split capital and how big to bet. Each one comes with its equations, every symbol defined, and a model you can move.</p>
+</header>
+
+<div class="fig" id="ranking">
+  <p class="figh">Citations of each paper, OpenAlex, 19 December 2026</p>
+  <ol class="rank" id="rank"></ol>
+  <div class="key"><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>has a model on this page</span><span><i class="d" style="--c:transparent;border:1.5px solid var(--axis);border-radius:2px"></i>listed for context</span></div>
+  <p class="cap">OpenAlex counts moved a lot in recent weeks as duplicate records were merged: Markowitz (1952) showed 19,656 on 9 November and 38,265 today. Google Scholar counts are usually higher. Treat the order as approximate. Tap a row to jump to the paper.</p>
+</div>
+
+<p>Start with Markowitz for what to hold. Kelly and Merton answer how much. The next three explain why the textbook answer fails on real data and how to repair it. The last three size by risk and by losses.</p>
+
+<style>
+.paper{margin-top:68px;position:relative;scroll-margin-top:16px}
+.paper .yr{font:italic 400 46px/1 var(--display);color:var(--accent);margin:0 0 6px;letter-spacing:-.01em}
+.paper h2{font-size:clamp(24px,5.4vw,31px);line-height:1.15}
+.paper .by{font-size:14px;color:var(--muted);margin:8px 0 0}
+.cite{display:flex;align-items:center;gap:10px;margin:12px 0 18px;font:12px var(--mono);color:var(--muted)}
+.cite i{display:block;height:4px;border-radius:2px;background:var(--accent);width:calc(var(--n)/38265*62%);min-width:4px}
+.refs{list-style:none;margin:8px 0 0;padding:0;font-size:13.5px;line-height:1.45;color:var(--muted);display:grid;gap:9px}
+.refs li{padding-left:12px;border-left:2px solid var(--rule);overflow-wrap:anywhere}.refs b{font-weight:500;color:var(--ink)}.refs .n{font:12px var(--mono);white-space:nowrap}
+@media (min-width:1060px){.paper .yr{position:absolute;right:calc(100% + 30px);top:-4px;font-size:58px}}
+</style>
+
+<!-- 1 -->
+<section class="paper" id="markowitz">
+  <p class="yr">1952</p>
+  <h2>Diversification has a frontier</h2>
+  <p class="by">Harry Markowitz, “Portfolio selection”. With Tobin (1958).</p>
+  <div class="cite" style="--n:38265"><i></i>38,265 citations</div>
+  <p>Markowitz asked investors to judge a portfolio by two numbers: its expected return and the variance of that return. The expected return is the weighted average of the assets’ returns:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\mu_p=\sum_{i=1}^{N} w_i\,\mu_i">μ_p = Σᵢ wᵢ μᵢ</div><span class="eqno">(1)</span></div>
+  <p>Risk does not add up that way. The variance depends on every pair of assets:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\sigma_p^{2}=\sum_{i=1}^{N}\sum_{j=1}^{N} w_i\,w_j\,\sigma_{ij}">σ_p² = Σᵢ Σⱼ wᵢ wⱼ σᵢⱼ</div><span class="eqno">(2)</span></div>
+  <p>When two assets do not move together, part of their risk cancels, so a mix can be safer than either asset alone. The best trade-offs form a curve, the efficient frontier.</p>
+  <p>Tobin added cash. With a riskless asset every investor holds the same risky mix, the one with the highest Sharpe ratio, and sets the level of risk only by how much cash sits beside it:</p>
+  <div class="eqrow"><div class="eqn" data-tex="S_p=\frac{\mu_p-r_f}{\sigma_p}">S_p = (μ_p − r_f) / σ_p</div><span class="eqno">(3)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="N">N</dt><dd>number of assets</dd><dt data-tex="w_i">wᵢ</dt><dd>share of the portfolio held in asset <span class="m" data-tex="i">i</span>; the shares add up to 1</dd><dt data-tex="\mu_i">μᵢ</dt><dd>expected return of asset <span class="m" data-tex="i">i</span></dd><dt data-tex="\sigma_{ij}">σᵢⱼ</dt><dd>covariance between the returns of assets <span class="m" data-tex="i">i</span> and <span class="m" data-tex="j">j</span>; <span class="m" data-tex="\sigma_{ii}">σᵢᵢ</span> is the variance of asset <span class="m" data-tex="i">i</span></dd><dt data-tex="\mu_p,\ \sigma_p">μ_p, σ_p</dt><dd>expected return and volatility (standard deviation) of the portfolio</dd><dt data-tex="r_f">r_f</dt><dd>return on cash, the riskless rate</dd><dt data-tex="S_p">S_p</dt><dd>Sharpe ratio: return above cash per unit of volatility</dd></dl>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Correlation between the two assets <output id="o_fr"></output></span><input type="range" id="fr" data-g="f" min="-90" max="100" step="5"></label>
+      <label><span>Share in the risky asset <output id="o_fw"></output></span><input type="range" id="fw" data-g="f" min="0" max="100" step="1"></label>
+    </div>
+    <div class="btns"><button type="button" id="fPlay">Sweep the mix</button></div>
+    <canvas id="cvF" role="img" aria-label="Risk and return of every mix of two assets"></canvas>
+    <div class="key"><span><i style="--c:var(--s1)"></i>every mix of the two</span><span><i class="d" style="--c:var(--s1)"></i>your mix</span><span><i class="d" style="--c:var(--s3);border-radius:0;transform:rotate(45deg)"></i>lowest risk</span><span><i class="d" style="--c:var(--s2);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)"></i>best return per unit of risk</span><span><i style="--c:var(--s2)"></i>cash plus that mix</span><span><i class="h" style="--c:var(--axis)"></i>no diversification (correlation 1)</span></div>
+    <dl class="out">
+      <div><dt>Expected return</dt><dd id="fRet"></dd></div>
+      <div><dt>Volatility</dt><dd id="fVol"></dd></div>
+      <div><dt>Sharpe ratio</dt><dd id="fSh"></dd></div>
+      <div><dt>Lowest-risk mix</dt><dd id="fMv"></dd></div>
+      <div><dt>Best mix per unit of risk</dt><dd id="fTan"></dd></div>
+    </dl>
+    <p class="cap">Illustrative numbers. Steady asset: 4% return, 7% volatility. Risky asset: 9% return, 18% volatility. Cash pays 2%.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> Correlation is an input as important as volatility. Lower it and the curve bends left: the same return costs less risk. The catch is that the method needs expected returns and covariances, and nobody knows them. Three of the papers below exist because of that.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="markowitz"></ul>
+</section>
+
+<!-- 2 -->
+<section class="paper" id="kelly">
+  <p class="yr">1956</p>
+  <h2>Bet the fraction that makes capital grow fastest</h2>
+  <p class="by">John L. Kelly Jr., “A new interpretation of information rate”. With Thorp (2006).</p>
+  <div class="cite" style="--n:2115"><i></i>2,115 citations</div>
+  <p>Kelly worked at Bell Labs on a gambler who receives tips over a noisy line. He showed that capital grows fastest when each bet is a fixed fraction of current capital, chosen to maximize the expected logarithm of wealth, and that the best growth rate equals the information rate of the line. The expected growth per bet is:</p>
+  <div class="eqrow"><div class="eqn" data-tex="g(f)=p\,\ln(1+b\,f)+q\,\ln(1-f)">g(f) = p·ln(1 + b·f) + q·ln(1 − f)</div><span class="eqno">(4)</span></div>
+  <p>Its maximum is at the Kelly fraction:</p>
+  <div class="eqrow"><div class="eqn" data-tex="f^{*}=\frac{b\,p-q}{b}">f* = (b·p − q) / b</div><span class="eqno">(5)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="f">f</dt><dd>fraction of current capital staked on each bet</dd><dt data-tex="p,\ q">p, q</dt><dd>probability of winning and of losing, with <span class="m" data-tex="q=1-p">q = 1 − p</span></dd><dt data-tex="b">b</dt><dd>net odds: the amount won per unit staked</dd><dt data-tex="g(f)">g(f)</dt><dd>expected growth of the logarithm of capital per bet</dd><dt data-tex="f^{*}">f*</dt><dd>the Kelly fraction, the value of <span class="m" data-tex="f">f</span> that maximizes <span class="m" data-tex="g(f)">g(f)</span></dd></dl>
+  <p>At even money <span class="m" data-tex="b=1">b = 1</span>, so <span class="m" data-tex="f^{*}=2p-1">f* = 2p − 1</span>. Growth rises with bet size up to the Kelly fraction and then falls. At about twice Kelly, a little less when the edge is large, it is zero. Beyond that, a bet with a positive edge loses money over time. Thorp carried the rule from blackjack to markets, where for a small edge it becomes expected excess return divided by variance.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Chance of winning each bet p <output id="o_kp"></output></span><input type="range" id="kp" data-g="k" min="50" max="75" step="1"></label>
+      <label><span>Fraction of capital bet f <output id="o_kf"></output></span><input type="range" id="kf" data-g="k" min="0" max="95" step="1"></label>
+    </div>
+    <div class="btns"><button type="button" id="kHalf">Half Kelly</button><button type="button" id="kFull">Full Kelly</button><button type="button" id="kDbl">Double Kelly</button><button type="button" id="kRun">Run again</button></div>
+    <canvas id="cvK" role="img" aria-label="Thirty simulated wealth paths over 200 bets"></canvas>
+    <div class="key"><span><i style="--c:var(--s1);opacity:.35"></i>one run</span><span><i style="--c:var(--s1);height:4px"></i>median of the 30 runs</span></div>
+    <canvas id="cvG" style="height:190px;margin-top:14px" role="img" aria-label="Growth per bet against the fraction bet"></canvas>
+    <dl class="out">
+      <div><dt>Kelly fraction</dt><dd id="kStar"></dd></div>
+      <div><dt>Your bet</dt><dd id="kMult"></dd></div>
+      <div><dt>Expected growth per bet</dt><dd id="kGrow"></dd></div>
+      <div><dt>Runs that end below the start</dt><dd id="kLose"></dd></div>
+      <div><dt>Median worst fall</dt><dd id="kDD"></dd></div>
+    </dl>
+    <p class="cap">Simulated: 30 runs of 200 even-money bets (b = 1), capital on a log scale. The lower chart is equation (4). The same coin flips are replayed when you move a slider, so only the bet size changes. “Run again” draws new flips.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> Betting too much costs more than betting too little. Half Kelly keeps about three quarters of the growth with half the swings, which is why Thorp and most practitioners stay below full Kelly when the edge is an estimate.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="kelly"></ul>
+</section>
+
+<!-- 3 -->
+<section class="paper" id="merton">
+  <p class="yr">1969</p>
+  <h2>A constant share, whatever the horizon</h2>
+  <p class="by">Robert C. Merton, “Lifetime portfolio selection under uncertainty: the continuous-time case”. With Samuelson (1969) and Merton (1971).</p>
+  <div class="cite" style="--n:5964"><i></i>5,964 citations</div>
+  <p>Merton solved how much to consume and how much to hold in a risky asset over a lifetime, with prices moving continuously. For an investor with constant relative risk aversion, and a risky asset with constant expected return and volatility, the answer is a fixed share of wealth:</p>
+  <div class="eqrow"><div class="eqn" data-tex="w^{*}=\frac{\mu-r}{\gamma\,\sigma^{2}}">w* = (μ − r) / (γ·σ²)</div><span class="eqno">(6)</span></div>
+  <p>The share does not depend on wealth, age or horizon. Samuelson reached the same conclusion in discrete time, in the same issue of the same journal. With a constant share <span class="m" data-tex="w">w</span>, log wealth grows at the expected rate:</p>
+  <div class="eqrow"><div class="eqn" data-tex="g(w)=r+w\,(\mu-r)-\tfrac{1}{2}\,w^{2}\sigma^{2}">g(w) = r + w·(μ − r) − ½·w²·σ²</div><span class="eqno">(7)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="w^{*}">w*</dt><dd>optimal share of wealth in the risky asset</dd><dt data-tex="\mu">μ</dt><dd>expected return of the risky asset, a year</dd><dt data-tex="r">r</dt><dd>riskless rate, the return on cash</dd><dt data-tex="\sigma">σ</dt><dd>volatility of the risky asset, a year</dd><dt data-tex="\gamma">γ</dt><dd>coefficient of relative risk aversion</dd><dt data-tex="g(w)">g(w)</dt><dd>expected growth rate of log wealth when the share held is <span class="m" data-tex="w">w</span></dd></dl>
+  <p>Equation (7) peaks at <span class="m" data-tex="w=(\mu-r)/\sigma^{2}">w = (μ − r)/σ²</span>, which is equation (6) with <span class="m" data-tex="\gamma=1">γ = 1</span>, log utility. That is the Kelly bet. The 1971 paper extends the method to other utilities and price processes.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Expected return above cash <output id="o_mm"></output></span><input type="range" id="mm" data-g="m" min="0.5" max="20" step="0.5"></label>
+      <label><span>Volatility <output id="o_ms"></output></span><input type="range" id="ms" data-g="m" min="5" max="80" step="1"></label>
+      <label><span>Risk aversion γ <output id="o_mg"></output></span><input type="range" id="mg" data-g="m" min="0.5" max="10" step="0.1"></label>
+    </div>
+    <canvas id="cvM" style="height:220px" role="img" aria-label="Growth of log wealth against the share held in the risky asset"></canvas>
+    <div class="key"><span><i style="--c:var(--s1)"></i>growth of log wealth above cash</span><span><i class="d" style="--c:var(--s1)"></i>your share</span><span><i class="d" style="--c:transparent;border:2px solid var(--s2)"></i>Kelly (γ = 1)</span><span><i class="h" style="--c:var(--axis)"></i>100% of wealth</span></div>
+    <dl class="out">
+      <div><dt>Share in the risky asset</dt><dd id="mW"></dd></div>
+      <div><dt>Kelly share (γ = 1)</dt><dd id="mK"></dd></div>
+      <div><dt>Growth kept, of the maximum</dt><dd id="mGr"></dd></div>
+      <div><dt>Portfolio volatility</dt><dd id="mVol"></dd></div>
+    </dl>
+    <p class="cap">The curve is equation (7) less the cash rate. Illustrative inputs.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> Risk aversion divides the Kelly bet: <span class="m" data-tex="\gamma=2">γ = 2</span> is half Kelly. Volatility enters squared, so an asset twice as volatile gets a quarter of the position for the same expected return.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="merton"></ul>
+</section>
+
+<!-- 4 -->
+<section class="paper" id="estimation">
+  <p class="yr">2009</p>
+  <h2>With estimated inputs, the optimizer loses to an equal split</h2>
+  <p class="by">Victor DeMiguel, Lorenzo Garlappi and Raman Uppal, “Optimal versus naive diversification”. With Michaud (1989) and Chopra and Ziemba (1993).</p>
+  <div class="cite" style="--n:4293"><i></i>4,293 citations</div>
+  <p>Michaud called mean-variance optimizers error maximizers. They load up on the assets whose estimated returns are too high and whose estimated risks are too low, and those are the estimates most likely to be wrong. Chopra and Ziemba measured which errors hurt most and found errors in expected returns more than ten times as damaging as errors in variances, and more than twenty times as damaging as errors in covariances.</p>
+  <p>An optimizer fed with estimates holds weights in proportion to</p>
+  <div class="eqrow"><div class="eqn" data-tex="\hat{w}\;\propto\;\hat{\Sigma}^{-1}\hat{\mu}">ŵ ∝ Σ̂⁻¹ μ̂</div><span class="eqno">(8)</span></div>
+  <p>What counts is the Sharpe ratio those weights earn on the true parameters, compared with an equal split <span class="m" data-tex="w_i=1/N">wᵢ = 1/N</span>:</p>
+  <div class="eqrow"><div class="eqn" data-tex="S(\hat{w})=\frac{\hat{w}^{\top}\mu}{\sqrt{\hat{w}^{\top}\Sigma\,\hat{w}}}">S(ŵ) = ŵᵀμ / √(ŵᵀ Σ ŵ)</div><span class="eqno">(9)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="\mu,\ \Sigma">μ, Σ</dt><dd>true expected excess returns and covariance matrix of the assets, unknown in practice</dd><dt data-tex="\hat{\mu},\ \hat{\Sigma}">μ̂, Σ̂</dt><dd>their estimates from <span class="m" data-tex="T">T</span> periods of past returns</dd><dt data-tex="\hat{w}">ŵ</dt><dd>weights optimized on the estimates</dd><dt data-tex="S(\hat{w})">S(ŵ)</dt><dd>Sharpe ratio the optimized portfolio really earns</dd><dt data-tex="N,\ T">N, T</dt><dd>number of assets and length of the history</dd></dl>
+  <p>DeMiguel, Garlappi and Uppal ran the test. Across 14 optimizing models and seven datasets, none beat an equal split consistently out of sample on Sharpe ratio, certainty-equivalent return or turnover. By their estimate a sample-based mean-variance portfolio of 25 assets needs about 3,000 months of data to beat 1/N, and one of 50 assets about 6,000 months.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>History used to estimate <output id="o_et"></output></span><input type="range" id="et" data-g="e" min="0" max="7" step="1"></label>
+      <label><span>How different the assets truly are <output id="o_ed"></output></span><input type="range" id="ed" data-g="e" min="0" max="100" step="5"></label>
+    </div>
+    <div class="btns"><button type="button" id="eOne">Draw one sample</button><button type="button" id="eAuto" aria-pressed="false">Keep drawing</button></div>
+    <canvas id="cvE" style="height:210px" role="img" aria-label="Weights of the truly best portfolio and of the portfolio optimized on one sample"></canvas>
+    <div class="key"><span><i class="d" style="--c:var(--axis);border-radius:2px"></i>truly best weights</span><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>weights optimized on this sample</span></div>
+    <canvas id="cvE2" style="height:150px;margin-top:14px" role="img" aria-label="True Sharpe ratio of each sample-optimized portfolio"></canvas>
+    <div class="key"><span><i class="d" style="--c:var(--s1);opacity:.55"></i>one sample-optimized portfolio</span><span><i style="--c:var(--s2)"></i>equal split</span><span><i class="h" style="--c:var(--ink)"></i>truly best portfolio</span></div>
+    <dl class="out">
+      <div><dt>Samples drawn</dt><dd id="eN"></dd></div>
+      <div><dt>Average Sharpe, optimized</dt><dd id="eAvg"></dd></div>
+      <div><dt>Sharpe, equal split</dt><dd id="eEq"></dd></div>
+      <div><dt>Sharpe, truly best</dt><dd id="eOpt"></dd></div>
+      <div><dt>Samples where optimized beat equal</dt><dd id="eWin"></dd></div>
+    </dl>
+    <p class="cap">Simulated: five assets with correlation 0.5. Each sample estimates means and covariances from the chosen history, optimizes on those estimates with equation (8), and is then scored with the true parameters in equation (9). Weights are scaled to 100% gross exposure. Sharpe ratios are annual.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> When strategies are of similar quality and their histories are short, an equal split is hard to beat. Optimizing pays only when the assets are truly different or the history is long. Move both sliders to find where that happens.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="estimation"></ul>
+</section>
+
+<!-- 5 -->
+<section class="paper" id="black-litterman">
+  <p class="yr">1992</p>
+  <h2>Start from the market, tilt by your views</h2>
+  <p class="by">Fischer Black and Robert Litterman, “Global portfolio optimization”.</p>
+  <div class="cite" style="--n:2381"><i></i>2,381 citations</div>
+  <p>Black and Litterman, then at Goldman Sachs, tamed the optimizer by changing its starting point. First compute the expected returns that would make the market portfolio optimal, and treat them as the neutral forecast:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\pi=\delta\,\Sigma\,w_{m}">π = δ·Σ·w_m</div><span class="eqno">(10)</span></div>
+  <p>Then state each view as a portfolio with an expected return and an error variance, and blend the two with Bayes’ rule:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\begin{aligned}\mu_{BL}=\pi+{}&amp;\tau\Sigma P^{\top}\left(P\,\tau\Sigma\,P^{\top}+\Omega\right)^{-1}\\&amp;\times\left(Q-P\pi\right)\end{aligned}">μ_BL = π + τΣPᵀ (P·τΣ·Pᵀ + Ω)⁻¹ (Q − Pπ)</div><span class="eqno">(11)</span></div>
+  <p>With no views the answer is the market portfolio. With one view, and weights <span class="m" data-tex="w=(\delta\Sigma)^{-1}\mu_{BL}">w = (δΣ)⁻¹ μ_BL</span>, the result is:</p>
+  <div class="eqrow"><div class="eqn" data-tex="w=w_{m}+c\,\frac{Q-P\pi}{\delta\,P\Sigma P^{\top}}\,P^{\top}">w = w_m + c · (Q − Pπ) / (δ·PΣPᵀ) · Pᵀ</div><span class="eqno">(12)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="\pi">π</dt><dd>expected excess returns implied by the market, the neutral forecast</dd><dt data-tex="\delta">δ</dt><dd>risk aversion of the market investor</dd><dt data-tex="\Sigma">Σ</dt><dd>covariance matrix of returns</dd><dt data-tex="w_{m}">w_m</dt><dd>market weights</dd><dt data-tex="P">P</dt><dd>view portfolio, one row per view; here long Europe and short US</dd><dt data-tex="Q">Q</dt><dd>return the investor expects on the view portfolio</dd><dt data-tex="\Omega">Ω</dt><dd>variance of the error in the view</dd><dt data-tex="\tau">τ</dt><dd>scale of the uncertainty in <span class="m" data-tex="\pi">π</span></dd><dt data-tex="\mu_{BL}">μ_BL</dt><dd>blended expected returns</dd><dt data-tex="c">c</dt><dd>confidence in the view from 0 to 1, this page’s shorthand for <span class="m" data-tex="\Omega=(1/c-1)\,P\,\tau\Sigma\,P^{\top}">Ω = (1/c − 1)·P·τΣ·Pᵀ</span></dd><dt data-tex="w">w</dt><dd>portfolio weights</dd></dl>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>View: Europe beats US by <output id="o_bq"></output></span><input type="range" id="bq" data-g="b" min="-4" max="4" step="0.5"></label>
+      <label><span>Confidence in the view <output id="o_bc"></output></span><input type="range" id="bc" data-g="b" min="0" max="100" step="5"></label>
+    </div>
+    <canvas id="cvB" style="height:260px" role="img" aria-label="Portfolio weights: market, Black-Litterman and plain optimizer"></canvas>
+    <div class="key"><span><i class="d" style="--c:var(--axis);border-radius:2px"></i>market weights</span><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>Black–Litterman</span><span><i class="d" style="--c:var(--s2);border-radius:2px"></i>view typed into a plain optimizer</span></div>
+    <dl class="out">
+      <div><dt>Market already implies</dt><dd id="bPi"></dd></div>
+      <div><dt>Your view minus the market’s</dt><dd id="bSur"></dd></div>
+      <div><dt>Black–Litterman tilt</dt><dd id="bTilt"></dd></div>
+    </dl>
+    <p class="cap">Four illustrative assets: US stocks, Europe stocks, bonds and commodities, with δ = 2.5. The blue bars are equation (12). The plain optimizer gets the same forecast split between the two expected returns and treats it as certain.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> A view moves the portfolio only along the view itself and in proportion to confidence. Typing the forecast straight into an optimizer treats it as certain and also shifts assets you said nothing about.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="black-litterman"></ul>
+</section>
+
+<!-- 6 -->
+<section class="paper" id="shrinkage">
+  <p class="yr">2004</p>
+  <h2>Shrink the covariance matrix</h2>
+  <p class="by">Olivier Ledoit and Michael Wolf, “A well-conditioned estimator for large-dimensional covariance matrices”. With Ledoit and Wolf (2003) and Jagannathan and Ma (2003).</p>
+  <div class="cite" style="--n:4447"><i></i>4,447 citations</div>
+  <p>With many assets and a limited history, the sample covariance matrix is badly conditioned. Its largest eigenvalues are too large and its smallest too small, and an optimizer puts its money on the combinations that look almost riskless by accident. Ledoit and Wolf replace the sample matrix with a weighted average of itself and a simple target:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\hat{\Sigma}_{\mathrm{shrunk}}=\delta\,m\,I+(1-\delta)\,S">Σ_shrunk = δ·m·I + (1 − δ)·S</div><span class="eqno">(13)</span></div>
+  <p>They also show how to estimate the best weight from the data itself:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\delta^{*}=\frac{b^{2}}{d^{2}},\qquad d^{2}=\lVert S-m\,I\rVert^{2}">δ* = b² / d²,   d² = ‖S − m·I‖²</div><span class="eqno">(14)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="S">S</dt><dd>sample covariance matrix of <span class="m" data-tex="N">N</span> assets from <span class="m" data-tex="T">T</span> periods</dd><dt data-tex="I">I</dt><dd>identity matrix</dd><dt data-tex="m">m</dt><dd>average sample variance, <span class="m" data-tex="\operatorname{tr}(S)/N">tr(S)/N</span></dd><dt data-tex="\delta">δ</dt><dd>shrinkage intensity between 0 and 1; <span class="m" data-tex="\delta^{*}">δ*</span> is the Ledoit–Wolf estimate of the best value</dd><dt data-tex="d^{2}">d²</dt><dd>distance of the sample matrix from the target</dd><dt data-tex="b^{2}">b²</dt><dd>estimated sampling error of <span class="m" data-tex="S">S</span>, <span class="m" data-tex="\tfrac{1}{T^{2}}\sum_{t}\lVert x_t x_t^{\top}-S\rVert^{2}">(1/T²) Σₜ ‖xₜxₜᵀ − S‖²</span>, capped at <span class="m" data-tex="d^{2}">d²</span></dd><dt data-tex="x_t">xₜ</dt><dd>vector of the <span class="m" data-tex="N">N</span> returns in period <span class="m" data-tex="t">t</span></dd><dt data-tex="\lVert A\rVert^{2}">‖A‖²</dt><dd>squared Frobenius norm scaled by size, <span class="m" data-tex="\operatorname{tr}(AA^{\top})/N">tr(AAᵀ)/N</span></dd></dl>
+  <p>The 2003 paper applies the idea to stock returns with a one-factor target. Jagannathan and Ma showed that forbidding short sales in a minimum-variance portfolio has the same effect as shrinking the covariance matrix, which is why a constraint that is wrong in theory helps in practice.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Months of history <output id="o_st"></output></span><input type="range" id="st" data-g="s" min="40" max="600" step="10"></label>
+      <label><span>Shrinkage δ <output id="o_sd"></output></span><input type="range" id="sd" data-g="s" min="0" max="100" step="1"></label>
+    </div>
+    <div class="btns"><button type="button" id="sLW">Use the Ledoit–Wolf amount</button><button type="button" id="sNew">New sample</button></div>
+    <canvas id="cvS" style="height:230px" role="img" aria-label="Eigenvalues of the sample and shrunk covariance matrices"></canvas>
+    <div class="key"><span><i class="d" style="--c:var(--s2)"></i>sample matrix</span><span><i class="d" style="--c:var(--s1)"></i>after shrinkage</span><span><i class="h" style="--c:var(--ink)"></i>truth</span></div>
+    <dl class="out">
+      <div><dt>Ledoit–Wolf amount</dt><dd id="sLWv"></dd></div>
+      <div><dt>Largest ÷ smallest eigenvalue, sample → shrunk</dt><dd id="sCond"></dd></div>
+      <div><dt>Lowest-risk portfolio, sample matrix</dt><dd id="sSam"></dd></div>
+      <div><dt>Lowest-risk portfolio, shrunk matrix</dt><dd id="sShr"></dd></div>
+      <div><dt>Best possible volatility</dt><dd id="sBest"></dd></div>
+    </dl>
+    <p class="cap">Simulated: 30 uncorrelated assets with true volatilities from 12% to 36%. The dashed line is the true set of eigenvalues. The blue dots are the eigenvalues of equation (13). For each matrix the lowest-risk portfolio is shown with the volatility it expects and the volatility it really has.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> A risk number that comes out of an optimizer built on a raw sample matrix is too low. Shrinkage narrows the gap between the risk a portfolio expects and the risk it has.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="shrinkage"></ul>
+</section>
+
+<!-- 7 -->
+<section class="paper" id="cvar">
+  <p class="yr">2000</p>
+  <h2>Size to the tail, with a measure you can optimize</h2>
+  <p class="by">R. Tyrrell Rockafellar and Stanislav Uryasev, “Optimization of conditional value-at-risk”. With Artzner, Delbaen, Eber and Heath (1999).</p>
+  <div class="cite" style="--n:9313"><i></i>9,313 citations</div>
+  <p>Value-at-risk says how much you lose at the edge of the bad tail and nothing about what lies beyond it. Artzner and his co-authors set out the properties a sound risk measure should have and showed that value-at-risk can penalize diversification. Conditional value-at-risk, the average loss in the worst cases, does not have that flaw. Rockafellar and Uryasev made it practical. Define</p>
+  <div class="eqrow"><div class="eqn" data-tex="F_{\alpha}(w,a)=a+\frac{1}{1-\alpha}\,\mathbb{E}\!\left[\left(L(w)-a\right)^{+}\right]">F_α(w, a) = a + E[(L(w) − a)⁺] / (1 − α)</div><span class="eqno">(15)</span></div>
+  <p>Minimizing over the threshold gives the conditional value-at-risk, and the threshold that achieves the minimum is the value-at-risk:</p>
+  <div class="eqrow"><div class="eqn" data-tex="\mathrm{CVaR}_{\alpha}(w)=\min_{a}\,F_{\alpha}(w,a)">CVaR_α(w) = min over a of F_α(w, a)</div><span class="eqno">(16)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="w">w</dt><dd>portfolio weights</dd><dt data-tex="L(w)">L(w)</dt><dd>loss of the portfolio, the negative of its return</dd><dt data-tex="\alpha">α</dt><dd>confidence level, for example 0.95</dd><dt data-tex="a">a</dt><dd>a loss threshold</dd><dt data-tex="(x)^{+}">(x)⁺</dt><dd>the positive part, <span class="m" data-tex="\max(x,0)">max(x, 0)</span></dd><dt data-tex="\mathbb{E}[\,\cdot\,]">E[·]</dt><dd>average over scenarios</dd><dt data-tex="\mathrm{VaR}_{\alpha}">VaR_α</dt><dd>loss exceeded in a share <span class="m" data-tex="1-\alpha">1 − α</span> of cases</dd><dt data-tex="\mathrm{CVaR}_{\alpha}">CVaR_α</dt><dd>average loss in those worst cases</dd></dl>
+  <p>Because <span class="m" data-tex="F_{\alpha}">F_α</span> is convex in the weights and the threshold together, the lowest-CVaR portfolio comes out of one convex problem, and with scenarios it becomes a linear program.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Share in the crash-prone asset <output id="o_cw"></output></span><input type="range" id="cw" data-g="c" min="0" max="100" step="2"></label>
+      <label><span>Confidence level α <output id="o_ca"></output></span><input type="range" id="ca" data-g="c" min="90" max="99" step="0.5"></label>
+    </div>
+    <canvas id="cvC" style="height:230px" role="img" aria-label="Histogram of monthly returns with the tail beyond value-at-risk highlighted"></canvas>
+    <div class="key"><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>months</span><span><i class="d" style="--c:var(--s2);border-radius:2px"></i>the worst (1 − α) of months</span></div>
+    <canvas id="cvC2" style="height:190px;margin-top:14px" role="img" aria-label="Volatility and CVaR for every mix"></canvas>
+    <div class="key"><span><i style="--c:var(--s1)"></i>volatility</span><span><i style="--c:var(--s2)"></i>CVaR</span><span><i class="d" style="--c:transparent;border:2px solid var(--ink)"></i>lowest point of each</span></div>
+    <dl class="out">
+      <div><dt>Volatility</dt><dd id="cVol"></dd></div>
+      <div><dt>Value-at-risk</dt><dd id="cVar"></dd></div>
+      <div><dt>CVaR</dt><dd id="cCvar"></dd></div>
+      <div><dt>Lowest-volatility mix</dt><dd id="cMinV"></dd></div>
+      <div><dt>Lowest-CVaR mix</dt><dd id="cMinC"></dd></div>
+    </dl>
+    <p class="cap">Simulated: 6,000 months of two uncorrelated assets, each with a 0.6% average monthly return and 4% volatility. The crash-prone one earns more in most months and loses about 12% in one month out of twenty.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> Two positions with the same volatility can have very different tails. The mix with the lowest volatility and the mix with the lowest CVaR are different portfolios, and the gap widens as <span class="m" data-tex="\alpha">α</span> rises.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="cvar"></ul>
+</section>
+
+<!-- 8 -->
+<style>
+.rp{display:grid;gap:16px}.rp h4{margin:0 0 2px;font:600 14px var(--body);display:flex;justify-content:space-between;gap:8px}.rp h4 span{font:500 13px var(--mono);color:var(--muted)}
+.rp .row{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.rp .bar{display:flex;gap:2px;height:22px;min-width:0}.rp .bar b{flex:1 1 0;min-width:0;background:var(--c);border-radius:3px;color:#fff;font:500 11px/22px var(--mono);text-align:center;overflow:hidden;white-space:nowrap;transition:flex-grow .35s ease}
+</style>
+<section class="paper" id="risk-parity">
+  <p class="yr">2010</p>
+  <h2>Give every position the same share of the risk</h2>
+  <p class="by">Sébastien Maillard, Thierry Roncalli and Jérôme Teiletche, “The properties of equally weighted risk contribution portfolios”. With López de Prado (2016).</p>
+  <div class="cite" style="--n:960"><i></i>960 citations</div>
+  <p>An equal split of money is rarely an equal split of risk. Portfolio volatility is</p>
+  <div class="eqrow"><div class="eqn" data-tex="\sigma_p=\sqrt{w^{\top}\Sigma\,w}">σ_p = √(wᵀ Σ w)</div><span class="eqno">(17)</span></div>
+  <p>The risk contribution of a position is its weight times its marginal effect on that volatility, and the contributions add up to the total:</p>
+  <div class="eqrow"><div class="eqn" data-tex="RC_i=w_i\,\frac{(\Sigma w)_i}{\sigma_p},\qquad\sum_{i=1}^{N}RC_i=\sigma_p">RCᵢ = wᵢ·(Σw)ᵢ / σ_p,   Σᵢ RCᵢ = σ_p</div><span class="eqno">(18)</span></div>
+  <p>The paper studies the portfolio where all contributions are equal. Its volatility lies between the minimum-variance portfolio and the equal split. When all correlations are equal the weights are proportional to the inverse of volatility, and no return forecast is needed:</p>
+  <div class="eqrow"><div class="eqn" data-tex="w_i=\frac{1/\sigma_i}{\sum_{j=1}^{N}1/\sigma_j}">wᵢ = (1/σᵢ) / Σⱼ (1/σⱼ)</div><span class="eqno">(19)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="w_i">wᵢ</dt><dd>weight of position <span class="m" data-tex="i">i</span></dd><dt data-tex="\Sigma">Σ</dt><dd>covariance matrix of the positions</dd><dt data-tex="(\Sigma w)_i">(Σw)ᵢ</dt><dd>covariance of position <span class="m" data-tex="i">i</span> with the whole portfolio</dd><dt data-tex="\sigma_p">σ_p</dt><dd>portfolio volatility</dd><dt data-tex="RC_i">RCᵢ</dt><dd>risk contribution of position <span class="m" data-tex="i">i</span></dd><dt data-tex="\sigma_i">σᵢ</dt><dd>volatility of position <span class="m" data-tex="i">i</span></dd><dt data-tex="N">N</dt><dd>number of positions</dd></dl>
+  <p>López de Prado’s hierarchical risk parity is a later variant that groups assets by correlation first and never inverts the covariance matrix.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Stocks volatility <output id="o_r1"></output></span><input type="range" id="r1" data-g="r" min="5" max="40" step="1"></label>
+      <label><span>Bonds volatility <output id="o_r2"></output></span><input type="range" id="r2" data-g="r" min="2" max="20" step="1"></label>
+      <label><span>Bitcoin volatility <output id="o_r3"></output></span><input type="range" id="r3" data-g="r" min="10" max="100" step="1"></label>
+      <label><span>Correlation between all pairs <output id="o_rc"></output></span><input type="range" id="rc" data-g="r" min="0" max="90" step="5"></label>
+    </div>
+    <div class="key" style="margin:0 0 12px"><span><i class="d" style="--c:var(--s1);border-radius:2px"></i>Stocks</span><span><i class="d" style="--c:var(--s2);border-radius:2px"></i>Bonds</span><span><i class="d" style="--c:var(--s3);border-radius:2px"></i>Bitcoin</span></div>
+    <div class="rp" id="rp"></div>
+    <p class="cap">Three illustrative positions. In each pair the top bar shows where the money is and the bottom bar the risk contributions of equation (18) as shares of the total. The lowest-variance portfolio is long only.</p>
+  </div>
+  <p class="take"><b>For sizing.</b> With one very volatile position, an equal split of money hands that position nearly all the risk. Sizing by 1/volatility is the simplest defensible default when there is no reliable view on returns.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="risk-parity"></ul>
+</section>
+
+<!-- 9 -->
+<section class="paper" id="drawdown">
+  <p class="yr">1993</p>
+  <h2>Cut the position as the drawdown grows</h2>
+  <p class="by">Sanford Grossman and Zhongquan Zhou, “Optimal investment strategies for controlling drawdowns”. With Chekhlov, Uryasev and Zabarankin (2005) and Moreira and Muir (2017).</p>
+  <div class="cite" style="--n:402"><i></i>402 citations</div>
+  <p>Grossman and Zhou took an investor who must never lose more than a fixed share <span class="m" data-tex="D">D</span> of the highest value the account has reached. Measure the fall from the peak as</p>
+  <div class="eqrow"><div class="eqn" data-tex="d_t=1-\frac{W_t}{M_t},\qquad M_t=\max_{s\le t}W_s">dₜ = 1 − Wₜ/Mₜ,   Mₜ = max of Wₛ for s ≤ t</div><span class="eqno">(20)</span></div>
+  <p>The floor is <span class="m" data-tex="(1-D)\,M_t">(1 − D)·Mₜ</span>. The optimal policy holds the risky asset in proportion to the cushion, the amount by which the account exceeds the floor. Scaled so that size is full at a peak:</p>
+  <div class="eqrow"><div class="eqn" data-tex="e_t=k\,\frac{D-d_t}{D\,(1-d_t)}">eₜ = k·(D − dₜ) / (D·(1 − dₜ))</div><span class="eqno">(21)</span></div>
+  <p class="wl">where</p>
+  <dl class="where"><dt data-tex="W_t">Wₜ</dt><dd>account value at time <span class="m" data-tex="t">t</span></dd><dt data-tex="M_t">Mₜ</dt><dd>highest value reached up to time <span class="m" data-tex="t">t</span>, the peak</dd><dt data-tex="d_t">dₜ</dt><dd>current fall from the peak</dd><dt data-tex="D">D</dt><dd>largest fall allowed</dd><dt data-tex="k">k</dt><dd>size at a peak, as a share of the account</dd><dt data-tex="e_t">eₜ</dt><dd>share of the account held in the risky asset at time <span class="m" data-tex="t">t</span></dd></dl>
+  <p>Chekhlov, Uryasev and Zabarankin turned drawdown into a risk measure that can be optimized across assets by linear programming. Moreira and Muir scale by volatility instead: cutting exposure after a month of high variance raised Sharpe ratios for the market and for several factor portfolios.</p>
+  <div class="fig">
+    <div class="ctl">
+      <label><span>Largest fall allowed D <output id="o_dd"></output></span><input type="range" id="dd" data-g="d" min="10" max="60" step="1"></label>
+      <label><span>Size at a peak k <output id="o_db"></output></span><input type="range" id="db" data-g="d" min="25" max="150" step="5"></label>
+    </div>
+    <div class="btns"><button type="button" id="dPlay">Replay</button><button type="button" id="dNew">New path</button></div>
+    <canvas id="cvD" role="img" aria-label="Account value with and without the drawdown rule"></canvas>
+    <div class="key"><span><i style="--c:var(--s2)"></i>always at full size</span><span><i style="--c:var(--s1)"></i>with the drawdown rule</span><span><i style="--c:var(--axis)"></i>floor, (1 − D) × peak</span></div>
+    <canvas id="cvD2" style="height:110px;margin-top:14px" role="img" aria-label="Position size under the drawdown rule"></canvas>
+    <dl class="out">
+      <div><dt>Worst fall, always full size</dt><dd id="dH"></dd></div>
+      <div><dt>Worst fall, with the rule</dt><dd id="dC"></dd></div>
+      <div><dt>Final value, always full size</dt><dd id="dFH"></dd></div>
+      <div><dt>Final value, with the rule</dt><dd id="dFC"></dd></div>
+      <div><dt>Average size under the rule</dt><dd id="dAvg"></dd></div>
+    </dl>
+    <p class="cap">Simulated: 1,500 days of a volatile asset with calm and crash regimes. Both accounts start at 100; the value axis is a log scale. The lower chart is equation (21).</p>
+  </div>
+  <p class="take"><b>For sizing.</b> The rule gives up gains after a loss in exchange for a hard limit on the fall. In daily steps a gap can still carry the account through the floor. After a fall close to <span class="m" data-tex="D">D</span> the position is almost zero and the account stays there, because the peak never resets. A usable version needs a reset policy, such as measuring the peak over a rolling window.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="drawdown"></ul>
+</section>
+
+<section class="paper" id="more">
+  <h2>Also highly cited</h2>
+  <p>Three more papers rank high in the citation list and belong on the shelf. Sharpe (1963) explains every stock’s co-movement with a single market factor, which made covariance estimation workable. Roy (1952), published the same year as Markowitz, chooses the portfolio least likely to fall below a disaster level. Konno and Yamazaki (1991) replace variance with mean absolute deviation, which turns the problem into a linear program.</p>
+  <p class="lbl">Papers</p><ul class="refs" data-sec="more"></ul>
+</section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.10/katex.min.js"></script>
+<script>
+/* ---------- papers ---------- */
+const PAPERS=[
+{w:'Markowitz 1952',a:'Markowitz, H.',y:1952,t:'Portfolio selection',v:'The Journal of Finance, 7(1), 77–91',d:'10.1111/j.1540-6261.1952.tb01525.x',n:38265,s:'markowitz',m:1},
+{w:'Tobin 1958',a:'Tobin, J.',y:1958,t:'Liquidity preference as behavior towards risk',v:'The Review of Economic Studies, 25(2), 65–86',d:'10.2307/2296205',n:5831,s:'markowitz',m:1},
+{w:'Sharpe 1964',a:'Sharpe, W. F.',y:1964,t:'Capital asset prices: A theory of market equilibrium under conditions of risk',v:'The Journal of Finance, 19(3), 425–442',d:'10.1111/j.1540-6261.1964.tb02865.x',n:28312,s:'markowitz',note:'The pricing theory built on Markowitz: in equilibrium the best risky mix is the market portfolio.'},
+{w:'Lintner 1965',a:'Lintner, J.',y:1965,t:'The valuation of risk assets and the selection of risky investments in stock portfolios and capital budgets',v:'The Review of Economics and Statistics, 47(1), 13–37',d:'10.2307/1924119',n:13104,s:'markowitz'},
+{w:'Kelly 1956',a:'Kelly, J. L.',y:1956,t:'A new interpretation of information rate',v:'Bell System Technical Journal, 35(4), 917–926',d:'10.1002/j.1538-7305.1956.tb03809.x',n:2115,s:'kelly',m:1},
+{w:'Thorp 2006',a:'Thorp, E. O.',y:2006,t:'The Kelly criterion in blackjack, sports betting, and the stock market',v:'In S. A. Zenios & W. T. Ziemba (Eds.), Handbook of Asset and Liability Management, vol. 1, 385–428. Elsevier',d:'10.1016/B978-044453248-0.50015-0',n:103,s:'kelly'},
+{w:'Merton 1969',a:'Merton, R. C.',y:1969,t:'Lifetime portfolio selection under uncertainty: The continuous-time case',v:'The Review of Economics and Statistics, 51(3), 247–257',d:'10.2307/1926560',n:5964,s:'merton',m:1},
+{w:'Merton 1971',a:'Merton, R. C.',y:1971,t:'Optimum consumption and portfolio rules in a continuous-time model',v:'Journal of Economic Theory, 3(4), 373–413',d:'10.1016/0022-0531(71)90038-X',n:6588,s:'merton'},
+{w:'Samuelson 1969',a:'Samuelson, P. A.',y:1969,t:'Lifetime portfolio selection by dynamic stochastic programming',v:'The Review of Economics and Statistics, 51(3), 239–246',d:'10.2307/1926559',n:2291,s:'merton'},
+{w:'DeMiguel et al. 2009',a:'DeMiguel, V., Garlappi, L., & Uppal, R.',y:2009,t:'Optimal versus naive diversification: How inefficient is the 1/N portfolio strategy?',v:'The Review of Financial Studies, 22(5), 1915–1953',d:'10.1093/rfs/hhm075',n:4293,s:'estimation',m:1},
+{w:'Michaud 1989',a:'Michaud, R. O.',y:1989,t:'The Markowitz optimization enigma: Is “optimized” optimal?',v:'Financial Analysts Journal, 45(1), 31–42',d:'10.2469/faj.v45.n1.31',n:1900,s:'estimation',m:1},
+{w:'Chopra & Ziemba 1993',a:'Chopra, V. K., & Ziemba, W. T.',y:1993,t:'The effect of errors in means, variances, and covariances on optimal portfolio choice',v:'The Journal of Portfolio Management, 19(2), 6–11',d:'10.3905/jpm.1993.409440',n:1422,s:'estimation'},
+{w:'Black & Litterman 1992',a:'Black, F., & Litterman, R.',y:1992,t:'Global portfolio optimization',v:'Financial Analysts Journal, 48(5), 28–43',d:'10.2469/faj.v48.n5.28',n:2381,s:'black-litterman',m:1},
+{w:'Ledoit & Wolf 2004',a:'Ledoit, O., & Wolf, M.',y:2004,t:'A well-conditioned estimator for large-dimensional covariance matrices',v:'Journal of Multivariate Analysis, 88(2), 365–411',d:'10.1016/S0047-259X(03)00096-4',n:4447,s:'shrinkage',m:1},
+{w:'Ledoit & Wolf 2003',a:'Ledoit, O., & Wolf, M.',y:2003,t:'Improved estimation of the covariance matrix of stock returns with an application to portfolio selection',v:'Journal of Empirical Finance, 10(5), 603–621',d:'10.1016/S0927-5398(03)00007-0',n:1909,s:'shrinkage'},
+{w:'Jagannathan & Ma 2003',a:'Jagannathan, R., & Ma, T.',y:2003,t:'Risk reduction in large portfolios: Why imposing the wrong constraints helps',v:'The Journal of Finance, 58(4), 1651–1683',d:'10.1111/1540-6261.00580',n:1836,s:'shrinkage'},
+{w:'Rockafellar & Uryasev 2000',a:'Rockafellar, R. T., & Uryasev, S.',y:2000,t:'Optimization of conditional value-at-risk',v:'The Journal of Risk, 2(3), 21–41',d:'10.21314/JOR.2000.038',n:9313,s:'cvar',m:1},
+{w:'Artzner et al. 1999',a:'Artzner, P., Delbaen, F., Eber, J.-M., & Heath, D.',y:1999,t:'Coherent measures of risk',v:'Mathematical Finance, 9(3), 203–228',d:'10.1111/1467-9965.00068',n:11149,s:'cvar'},
+{w:'Maillard et al. 2010',a:'Maillard, S., Roncalli, T., & Teiletche, J.',y:2010,t:'The properties of equally weighted risk contribution portfolios',v:'The Journal of Portfolio Management, 36(4), 60–70',d:'10.3905/jpm.2010.36.4.060',n:960,s:'risk-parity',m:1},
+{w:'López de Prado 2016',a:'López de Prado, M.',y:2016,t:'Building diversified portfolios that outperform out of sample',v:'The Journal of Portfolio Management, 42(4), 59–69',d:'10.3905/jpm.2016.42.4.059',n:477,s:'risk-parity'},
+{w:'Grossman & Zhou 1993',a:'Grossman, S. J., & Zhou, Z.',y:1993,t:'Optimal investment strategies for controlling drawdowns',v:'Mathematical Finance, 3(3), 241–276',d:'10.1111/j.1467-9965.1993.tb00044.x',n:402,s:'drawdown',m:1},
+{w:'Chekhlov et al. 2005',a:'Chekhlov, A., Uryasev, S., & Zabarankin, M.',y:2005,t:'Drawdown measure in portfolio optimization',v:'International Journal of Theoretical and Applied Finance, 8(1), 13–58',d:'10.1142/S0219024905002767',n:438,s:'drawdown'},
+{w:'Moreira & Muir 2017',a:'Moreira, A., & Muir, T.',y:2017,t:'Volatility-managed portfolios',v:'The Journal of Finance, 72(4), 1611–1644',d:'10.1111/jofi.12513',n:768,s:'drawdown'},
+{w:'Sharpe 1963',a:'Sharpe, W. F.',y:1963,t:'A simplified model for portfolio analysis',v:'Management Science, 9(2), 277–293',d:'10.1287/mnsc.9.2.277',n:3884,s:'more'},
+{w:'Roy 1952',a:'Roy, A. D.',y:1952,t:'Safety first and the holding of assets',v:'Econometrica, 20(3), 431–449',d:'10.2307/1907413',n:3142,s:'more'},
+{w:'Konno & Yamazaki 1991',a:'Konno, H., & Yamazaki, H.',y:1991,t:'Mean-absolute deviation portfolio optimization model and its applications to Tokyo stock market',v:'Management Science, 37(5), 519–531',d:'10.1287/mnsc.37.5.519',n:1849,s:'more'}
+];
+const nf=n=>n.toLocaleString('en-US');
+function renderPapers(){
+  const top=PAPERS[0].n;
+  document.getElementById('rank').innerHTML=[...PAPERS].sort((p,q)=>q.n-p.n).map(p=>`<li><a href="#${p.s}" class="${p.m?'':'ctx'}" title="${p.t}"><span class="who">${p.w}</span><span class="bar"><i style="width:${(p.n/top*100).toFixed(2)}%"></i></span><span class="n">${nf(p.n)}</span></a></li>`).join('');
+  document.querySelectorAll('.refs').forEach(ul=>{ul.innerHTML=PAPERS.filter(p=>p.s===ul.dataset.sec).map(p=>`<li><b>${p.a} (${p.y}).</b> ${p.t}. <i>${p.v}</i>. <a href="https://doi.org/${p.d}">doi:${p.d}</a> <span class="n">· ${nf(p.n)} citations</span>${p.note?'<br>'+p.note:''}</li>`).join('')});
+}
+
+/* Equations are stored as LaTeX in data-tex with a plain-text fallback inside the element. */
+function typeset(){if(!window.katex)return;document.querySelectorAll('[data-tex]').forEach(el=>{try{katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('eqn'),throwOnError:false})}catch(e){}})}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const FONT='"IBM Plex Sans",system-ui,sans-serif';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function theme(){return{ink:cssv('--ink'),tick:cssv('--tick'),grid:cssv('--grid'),axis:cssv('--axis'),card:cssv('--card'),s1:cssv('--s1'),s2:cssv('--s2'),s3:cssv('--s3')}}
+function alpha(hex,a){const n=parseInt(hex.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${a})`}
+function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=r();while(u<1e-12)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307179586*r())}
+const dotv=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s};
+const mv=(A,x)=>A.map(r=>dotv(r,x));
+function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];const d=M[i][i]||1e-12;for(let j=i;j<=n;j++)M[i][j]/=d;for(let r=0;r<n;r++)if(r!==i){const f=M[r][i];if(f)for(let j=i;j<=n;j++)M[r][j]-=f*M[i][j]}}return M.map(r=>r[n])}
+function chol(A){const n=A.length,L=A.map(()=>new Array(n).fill(0));for(let i=0;i<n;i++)for(let j=0;j<=i;j++){let s=A[i][j];for(let k=0;k<j;k++)s-=L[i][k]*L[j][k];L[i][j]=i===j?Math.sqrt(Math.max(s,1e-12)):s/L[j][j]}return L}
+function jacobi(A){const n=A.length,V=A.map((_,i)=>A.map((_,j)=>i===j?1:0));for(let sw=0;sw<40;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-20)break;
+  for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-15)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=(th>=0?1:-1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+    for(let k=0;k<n;k++){const a=A[k][p],b=A[k][q];A[k][p]=c*a-s*b;A[k][q]=s*a+c*b}
+    for(let k=0;k<n;k++){const a=A[p][k],b=A[q][k];A[p][k]=c*a-s*b;A[q][k]=s*a+c*b}
+    for(let k=0;k<n;k++){const a=V[k][p],b=V[k][q];V[k][p]=c*a-s*b;V[k][q]=s*a+c*b}}}
+  return{val:A.map((r,i)=>r[i]),vec:V}}
+
+function fit(cv){const r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2),w=Math.max(240,Math.round(r.width)),h=Math.max(80,Math.round(r.height));
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return{c,w,h}}
+function plot(cv,o){
+  const{c,w,h}=fit(cv),T=theme(),L=o.ml??42,R=o.mr??12,Tp=o.mt??20,B=o.mb??34;
+  const sx=v=>L+(v-o.x[0])/(o.x[1]-o.x[0])*(w-L-R),sy=v=>h-B-(v-o.y[0])/(o.y[1]-o.y[0])*(h-Tp-B);
+  c.font='11px '+FONT;c.lineWidth=1;c.setLineDash([]);c.fillStyle=T.tick;c.textAlign='right';c.textBaseline='middle';
+  for(const t of o.yt||[]){const y=Math.round(sy(t))+.5;c.strokeStyle=T.grid;c.beginPath();c.moveTo(L,y);c.lineTo(w-R,y);c.stroke();c.fillText((o.yf||String)(t),L-6,y)}
+  c.textAlign='center';c.textBaseline='top';for(const t of o.xt||[])c.fillText((o.xf||String)(t),sx(t),h-B+6);
+  const yb=Math.round(sy(o.zero??o.y[0]))+.5;c.strokeStyle=T.axis;c.beginPath();c.moveTo(L,yb);c.lineTo(w-R,yb);c.stroke();
+  if(o.xl){c.textAlign='right';c.textBaseline='alphabetic';c.fillText(o.xl,w-R,h-3)}
+  if(o.yl){c.textAlign='left';c.textBaseline='top';c.fillText(o.yl,0,1)}
+  return{c,w,h,sx,sy,T,L,R,Tp,B,clip(){c.save();c.beginPath();c.rect(L,Tp-2,w-L-R,h-Tp-B+4);c.clip()}}}
+function path(c,pts,col,lw,dash){if(pts.length<2)return;c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash||[]);c.lineJoin='round';c.lineCap='round';c.beginPath();for(let i=0;i<pts.length;i++)i?c.lineTo(pts[i][0],pts[i][1]):c.moveTo(pts[i][0],pts[i][1]);c.stroke();c.setLineDash([])}
+function dot(c,x,y,r,fill,ring){if(ring){c.fillStyle=ring;c.beginPath();c.arc(x,y,r+2,0,7);c.fill()}c.fillStyle=fill;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function ringDot(c,x,y,r,col,bg){c.fillStyle=bg;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.arc(x,y,r,0,7);c.stroke()}
+function txt(c,s,x,y,al,bl,col){c.font='11px '+FONT;c.textAlign=al||'left';c.textBaseline=bl||'middle';c.fillStyle=col;c.fillText(s,x,y)}
+function bar(c,x,y0,y1,wd,fill){const top=Math.min(y0,y1),hg=Math.abs(y1-y0);if(hg<.5)return;c.fillStyle=fill;c.beginPath();const r=Math.min(4,wd/2,hg);if(c.roundRect)c.roundRect(x,top,wd,hg,y1<y0?[r,r,0,0]:[0,0,r,r]);else c.rect(x,top,wd,hg);c.fill()}
+const raf={};
+function tween(key,from,to,ms,step){cancelAnimationFrame(raf[key]);if(RM.matches||!ms){step(to,1);return}
+  const t0=performance.now(),f=now=>{const u=Math.min(1,(now-t0)/ms),e=u<.5?2*u*u:1-(2-2*u)**2/2;step(from+(to-from)*e,u);if(u<1)raf[key]=requestAnimationFrame(f)};raf[key]=requestAnimationFrame(f)}
+const niceStep=(span,maxTicks,steps)=>steps.find(s=>span/s<=maxTicks)||steps[steps.length-1];
+const sgn=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+
+/* ---------- state ---------- */
+const S={fr:20,fw:40,kp:60,kf:20,ks:7,mm:6,ms:18,mg:2,et:2,ed:25,es:1,bq:3,bc:30,st:60,sd:0,ss:11,cw:50,ca:95,r1:16,r2:6,r3:55,rc:20,dd:30,db:100,ds:5};
+
+/* ---------- 1 frontier ---------- */
+const F={mA:4,sA:7,mB:9,sB:18,rf:2};
+const fPt=(w,rho)=>{const a=1-w;return{m:a*F.mA+w*F.mB,s:Math.sqrt(Math.max(0,a*a*F.sA**2+w*w*F.sB**2+2*a*w*rho*F.sA*F.sB))}};
+function fStats(rho){let tan=0,bs=-1e9,mvw=0,ms=1e9;for(let i=0;i<=1000;i++){const w=i/1000,p=fPt(w,rho),sh=(p.m-F.rf)/Math.max(p.s,1e-6);if(sh>bs){bs=sh;tan=w}if(p.s<ms){ms=p.s;mvw=w}}return{tan,mv:mvw}}
+function drawF(wv){
+  const rho=S.fr/100,w=(wv??S.fw)/100,st=fStats(rho);
+  const P=plot($('cvF'),{x:[0,20],y:[0,10],xt:[0,5,10,15,20],yt:[0,2,4,6,8,10],xf:v=>v+'%',yf:v=>v+'%',xl:'volatility a year',yl:'expected return a year'}),{c,sx,sy,T}=P;
+  P.clip();
+  path(c,[[sx(F.sA),sy(F.mA)],[sx(F.sB),sy(F.mB)]],T.axis,1.5,[5,4]);
+  const tp=fPt(st.tan,rho),sl=(tp.m-F.rf)/Math.max(tp.s,1e-6),xe=Math.min(20,(10-F.rf)/sl);
+  path(c,[[sx(0),sy(F.rf)],[sx(xe),sy(F.rf+sl*xe)]],T.s2,1.5);
+  const pts=[];for(let i=0;i<=100;i++){const p=fPt(i/100,rho);pts.push([sx(p.s),sy(p.m)])}
+  path(c,pts,T.s1,2.5);c.restore();
+  c.fillStyle=T.ink;c.fillRect(sx(F.sA)-3,sy(F.mA)-3,6,6);c.fillRect(sx(F.sB)-3,sy(F.mB)-3,6,6);
+  txt(c,'Steady',sx(F.sA)+8,sy(F.mA)+11,'left','middle',T.tick);txt(c,'Risky',sx(F.sB),sy(F.mB)+14,'center','middle',T.tick);
+  const mvp=fPt(st.mv,rho);c.save();c.translate(sx(mvp.s),sy(mvp.m));c.rotate(Math.PI/4);c.fillStyle=T.card;c.fillRect(-6,-6,12,12);c.fillStyle=T.s3;c.fillRect(-4,-4,8,8);c.restore();
+  const tx=sx(tp.s),ty=sy(tp.m);c.fillStyle=T.card;c.beginPath();c.moveTo(tx,ty-8);c.lineTo(tx+8,ty+6);c.lineTo(tx-8,ty+6);c.fill();c.fillStyle=T.s2;c.beginPath();c.moveTo(tx,ty-5.5);c.lineTo(tx+5.5,ty+4.5);c.lineTo(tx-5.5,ty+4.5);c.fill();
+  const cp=fPt(w,rho);dot(c,sx(cp.s),sy(cp.m),5.5,T.s1,T.card);
+  $('fRet').textContent=cp.m.toFixed(1)+'%';$('fVol').textContent=cp.s.toFixed(1)+'%';$('fSh').textContent=((cp.m-F.rf)/Math.max(cp.s,1e-6)).toFixed(2);
+  $('fMv').textContent=Math.round(st.mv*100)+'% risky';$('fTan').textContent=Math.round(st.tan*100)+'% risky';
+}
+function updF(){$('o_fr').textContent=(S.fr/100).toFixed(2);$('o_fw').textContent=S.fw+'%';cancelAnimationFrame(raf.f);drawF()}
+
+/* ---------- 2 kelly ---------- */
+const kG=(p,f)=>p*Math.log(1+f)+(1-p)*Math.log(1-f);
+function kRoot(p){const fs=2*p-1;if(fs<=0)return 0;let lo=fs,hi=.99999;if(kG(p,hi)>0)return 1;for(let i=0;i<50;i++){const m=(lo+hi)/2;kG(p,m)>0?lo=m:hi=m}return lo}
+let kPaths=[],kMed=null;const KN=30,KT=200;
+function kBuild(){const p=S.kp/100,f=S.kf/100,r=rng(S.ks*7919+1),up=Math.log10(1+f),dn=Math.log10(1-f);kPaths=[];
+  for(let i=0;i<KN;i++){const a=new Float32Array(KT+1);let v=0;for(let t=1;t<=KT;t++){v+=r()<p?up:dn;a[t]=v}kPaths.push(a)}
+  kMed=new Float32Array(KT+1);for(let t=0;t<=KT;t++){const s=kPaths.map(a=>a[t]).sort((x,y)=>x-y);kMed[t]=(s[KN/2-1]+s[KN/2])/2}}
+const dec=k=>k===0?'1×':k>0?(k<4?nf(10**k)+'×':k<6?10**(k-3)+'k×':k<9?10**(k-6)+'M×':'1B×'):(k>=-3?String(+(10**k).toFixed(3))+'×':'1e'+k+'×');
+function drawK(n){
+  n=Math.round(n??KT);let lo=0,hi=0;for(const a of kPaths)for(let t=0;t<=KT;t++){if(a[t]<lo)lo=a[t];if(a[t]>hi)hi=a[t]}
+  lo=Math.min(-1,Math.max(-6,Math.floor(lo)));hi=Math.max(1,Math.min(9,Math.ceil(hi)));const st=hi-lo>10?3:hi-lo>5?2:1,yt=[];for(let k=Math.ceil(lo/st)*st;k<=hi;k+=st)yt.push(k);
+  const P=plot($('cvK'),{x:[0,KT],y:[lo,hi],xt:[0,50,100,150,200],yt,yf:dec,xl:'bets',yl:'capital, as a multiple of the start',ml:54,zero:0}),{c,sx,sy,T}=P;
+  P.clip();const thin=alpha(T.s1,.24);
+  for(const a of kPaths){const pts=[];for(let t=0;t<=n;t++)pts.push([sx(t),sy(Math.max(a[t],lo-1))]);path(c,pts,thin,1)}
+  const pm=[];for(let t=0;t<=n;t++)pm.push([sx(t),sy(Math.max(kMed[t],lo-1))]);path(c,pm,T.s1,2.5);c.restore();
+}
+function drawG(){
+  const p=S.kp/100,f=S.kf/100,fs=Math.max(0,2*p-1),gm=Math.max(kG(p,fs)*100,.2),top=gm*1.3,bot=-gm*1.15,st=niceStep(top,3,[.1,.2,.5,1,2,5,10]),yt=[];
+  for(let v=-Math.floor(-bot/st)*st;v<=top+1e-9;v+=st)yt.push(+v.toFixed(2));
+  const P=plot($('cvG'),{x:[0,95],y:[bot,top],xt:[0,20,40,60,80],yt,xf:v=>v+'%',yf:v=>sgn(v,st<1?1:0)+'%',xl:'fraction of capital bet',yl:'expected growth per bet',ml:54,zero:0}),{c,sx,sy,T}=P;
+  const root=kRoot(p);P.clip();
+  if(fs>0){c.fillStyle=alpha(T.s1,.13);c.beginPath();c.moveTo(sx(0),sy(0));const end=Math.min(root,.95)*100;for(let x=0;x<=end;x+=.5)c.lineTo(sx(x),sy(kG(p,x/100)*100));c.lineTo(sx(end),sy(0));c.fill()}
+  const pts=[];for(let x=0;x<=95;x+=.5)pts.push([sx(x),sy(Math.max(kG(p,x/100)*100,bot*2))]);path(c,pts,T.s1,2);c.restore();
+  if(fs>0){path(c,[[sx(fs*100),P.Tp],[sx(fs*100),P.h-P.B]],T.ink,1,[3,3]);const right=fs<.6;txt(c,'Kelly',sx(fs*100)+(right?5:-5),P.Tp+6,right?'left':'right','middle',T.tick);
+    if(root<.95){path(c,[[sx(root*100),P.Tp],[sx(root*100),P.h-P.B]],T.ink,1,[3,3]);const r2=root<.6;txt(c,'growth turns negative',sx(root*100)+(r2?5:-5),P.Tp+20,r2?'left':'right','middle',T.tick)}}
+  dot(c,sx(S.kf),sy(Math.max(kG(p,f)*100,bot)),5.5,T.s1,T.card);
+}
+function updK(){
+  const p=S.kp/100,f=S.kf/100,fs=Math.max(0,2*p-1);$('o_kp').textContent=S.kp+'%';$('o_kf').textContent=S.kf+'%';kBuild();
+  let lose=0;const dds=[];for(const a of kPaths){if(a[KT]<0)lose++;let mx=0,worst=0;for(let t=1;t<=KT;t++){if(a[t]>mx)mx=a[t];if(a[t]-mx<worst)worst=a[t]-mx}dds.push(1-10**worst)}dds.sort((x,y)=>x-y);
+  $('kStar').textContent=fs>0?Math.round(fs*100)+'%':'no edge, 0%';$('kMult').textContent=fs>0?(f/fs).toFixed(1)+'× Kelly':S.kf+'%';
+  $('kGrow').textContent=sgn(kG(p,f)*100,2)+'%';$('kLose').textContent=lose+' of '+KN;$('kDD').textContent='−'+Math.round((dds[KN/2-1]+dds[KN/2])/2*100)+'%';
+  cancelAnimationFrame(raf.k);drawK();drawG()}
+function kSet(m){const fs=Math.max(0,2*S.kp/100-1);S.kf=Math.min(95,Math.round(fs*m*100));$('kf').value=S.kf;updK()}
+
+/* ---------- 3 merton ---------- */
+let mShown=null;
+function drawM(w){
+  const mu=S.mm/100,sd=S.ms/100,k=mu/(sd*sd),gk=Math.max(k*mu/2*100,.01),xm=Math.max(120,k*220),xs=niceStep(xm,5,[25,50,100,200,500,1000,2000,5000,10000]),xt=[];for(let v=0;v<=xm;v+=xs)xt.push(v);
+  const top=gk*1.3,bot=-gk*.55,ys=niceStep(top,3,[.1,.2,.5,1,2,5,10,20,50,100,200,500]),yt=[];for(let v=-Math.floor(-bot/ys)*ys;v<=top+1e-9;v+=ys)yt.push(+v.toFixed(2));
+  const P=plot($('cvM'),{x:[0,xm],y:[bot,top],xt,yt,xf:v=>v+'%',yf:v=>sgn(v,ys<1?1:0)+'%',xl:'share of wealth in the risky asset',yl:'growth of log wealth above cash, a year',ml:54,zero:0}),{c,sx,sy,T}=P;
+  const g=x=>(x/100*mu-(x/100)**2*sd*sd/2)*100;
+  if(xm>=100)path(c,[[sx(100),P.Tp],[sx(100),P.h-P.B]],T.axis,1.5,[5,4]);
+  P.clip();const pts=[];for(let i=0;i<=120;i++){const x=xm*i/120;pts.push([sx(x),sy(g(x))])}path(c,pts,T.s1,2.5);c.restore();
+  ringDot(c,sx(k*100),sy(g(k*100)),5.5,T.s2,T.card);
+  const wx=Math.min(w*100,xm);dot(c,sx(wx),sy(Math.max(g(wx),bot)),5.5,T.s1,T.card);
+}
+function updM(){
+  const mu=S.mm/100,sd=S.ms/100,g=S.mg,k=mu/(sd*sd),w=k/g;$('o_mm').textContent=S.mm.toFixed(1)+'%';$('o_ms').textContent=S.ms+'%';$('o_mg').textContent=g.toFixed(1);
+  $('mW').textContent=Math.round(w*100)+'%';$('mK').textContent=Math.round(k*100)+'%';$('mGr').textContent=Math.round((2*g-1)/(g*g)*100)+'%';$('mVol').textContent=(w*sd*100).toFixed(1)+'%';
+  const from=mShown??w;mShown=w;tween('m',from,w,280,v=>drawM(v))}
+
+/* ---------- 4 estimation error ---------- */
+const E={vol:[4,4.5,5,5.5,6],k:[-1,-.5,0,.5,1],T:[24,36,60,120,240,480,960,3000]};
+let eM=null,eR=null,eSh=[],eW=null,eTimer=null;
+function eModel(){const d=S.ed/100,mu=E.vol.map((v,i)=>v*.13*(1+d*E.k[i])),Sig=E.vol.map((a,i)=>E.vol.map((b,j)=>i===j?a*a:.5*a*b));
+  const sh=w=>dotv(w,mu)/Math.sqrt(dotv(w,mv(Sig,w)))*Math.sqrt(12);let wo=solve(Sig,mu);const g=wo.reduce((s,v)=>s+Math.abs(v),0);wo=wo.map(v=>v/g);
+  eM={mu,Sig,L:chol(Sig),wOpt:wo,sh,shOpt:sh(wo),shEq:sh([.2,.2,.2,.2,.2])}}
+function eSample(){const T=E.T[S.et],n=5,sum=new Array(n).fill(0),sq=Array.from({length:n},()=>new Array(n).fill(0)),z=new Array(n),x=new Array(n);
+  for(let t=0;t<T;t++){for(let i=0;i<n;i++)z[i]=gauss(eR);for(let i=0;i<n;i++){let v=eM.mu[i];for(let k=0;k<=i;k++)v+=eM.L[i][k]*z[k];x[i]=v;sum[i]+=v}for(let i=0;i<n;i++)for(let j=0;j<=i;j++)sq[i][j]+=x[i]*x[j]}
+  const m=sum.map(v=>v/T),Sg=sq.map((_,i)=>sq.map((_,j)=>((i>=j?sq[i][j]:sq[j][i])-T*m[i]*m[j])/(T-1)));let w=solve(Sg,m);const g=w.reduce((s,v)=>s+Math.abs(v),0)||1;w=w.map(v=>v/g);return{w,sh:eM.sh(w)}}
+function drawE(w){
+  const P=plot($('cvE'),{x:[0,5],y:[-100,100],xt:[.5,1.5,2.5,3.5,4.5],yt:[-100,-50,0,50,100],xf:v=>'Asset '+(v+.5),yf:v=>v+'%',yl:'weight, long above and short below zero',zero:0,mb:26}),{c,sx,sy,T}=P;
+  const gw=sx(1)-sx(0),bw=Math.min(22,gw*.3);P.clip();
+  for(let i=0;i<5;i++){const cx=sx(i+.5);bar(c,cx-bw-1,sy(0),sy(eM.wOpt[i]*100),bw,T.axis);bar(c,cx+1,sy(0),sy(w[i]*100),bw,T.s1)}c.restore();
+}
+function drawE2(){
+  const hi=Math.max(1,Math.ceil(eM.shOpt*1.15*5)/5),lo=-.6,xs=hi>1.6?.5:.2,xt=[];for(let v=xs===.5?-.5:-.6;v<=hi+1e-9;v+=xs)xt.push(+v.toFixed(1));
+  const P=plot($('cvE2'),{x:[lo,hi],y:[0,1],xt,xf:v=>v.toFixed(1),xl:'true Sharpe ratio of the portfolio',ml:10,mt:22,mb:34}),{c,sx,sy,T}=P,col=alpha(T.s1,.5);
+  const xe=sx(eM.shEq),xo=sx(eM.shOpt);path(c,[[xe,P.Tp],[xe,P.h-P.B]],T.s2,2);path(c,[[xo,P.Tp],[xo,P.h-P.B]],T.ink,1.5,[4,3]);
+  txt(c,'equal split',xe-5,P.Tp-9,'right','middle',T.tick);txt(c,'truly best',xo+5,P.Tp-9,'left','middle',T.tick);
+  P.clip();eSh.forEach((s,i)=>{const j=(i*.6180339887)%1;c.fillStyle=col;c.beginPath();c.arc(sx(Math.max(lo,Math.min(hi,s))),sy(.12+.76*j),3,0,7);c.fill()});c.restore();
+  if(eSh.length){const m=eSh.reduce((a,b)=>a+b,0)/eSh.length,x=sx(Math.max(lo,Math.min(hi,m))),y=P.h-P.B;c.fillStyle=T.s1;c.beginPath();c.moveTo(x,y-9);c.lineTo(x+6,y);c.lineTo(x-6,y);c.fill()}
+}
+function eOut(){const n=eSh.length,m=eSh.reduce((a,b)=>a+b,0)/Math.max(n,1),win=eSh.filter(s=>s>eM.shEq).length;
+  $('eN').textContent=n;$('eAvg').textContent=m.toFixed(2);$('eEq').textContent=eM.shEq.toFixed(2);$('eOpt').textContent=eM.shOpt.toFixed(2);$('eWin').textContent=Math.round(win/Math.max(n,1)*100)+'%'}
+function eStep(animate){const s=eSample(),prev=eW||s.w;eW=s.w;eSh.push(s.sh);drawE2();eOut();tween('e',0,1,animate?320:0,u=>drawE(prev.map((v,i)=>v+(s.w[i]-v)*u)))}
+function eStop(){clearInterval(eTimer);eTimer=null;$('eAuto').setAttribute('aria-pressed','false');$('eAuto').textContent='Keep drawing'}
+function eReset(){eStop();const T=E.T[S.et];$('o_et').textContent=nf(T)+' months ('+(T/12)+' years)';$('o_ed').textContent=S.ed+'%';eModel();eR=rng(S.es*31337+S.et*101+S.ed);eSh=[];eW=null;for(let i=0;i<79;i++)eSh.push(eSample().sh);eStep(false)}
+
+/* ---------- 5 black-litterman ---------- */
+const B=(()=>{const short=['US','Europe','Bonds','Commodities'],wm=[.45,.25,.22,.08],vol=[.16,.19,.06,.20],C=[[1,.75,.1,.3],[.75,1,.1,.3],[.1,.1,1,0],[.3,.3,0,1]],delta=2.5,
+  Sig=C.map((r,i)=>r.map((v,j)=>v*vol[i]*vol[j])),pi=mv(Sig,wm).map(v=>v*delta),P=[-1,1,0,0],pPi=dotv(P,pi),pSp=dotv(P,mv(Sig,P)),inv=solve(Sig,[-.5,.5,0,0]);return{short,wm,delta,pi,P,pPi,pSp,inv}})();
+let bShown=null;
+function bCalc(){const sur=S.bq/100-B.pPi,c=S.bc/100,tilt=c*sur/(B.delta*B.pSp);return{sur,tilt,bl:B.wm.map((w,i)=>w+B.P[i]*tilt),nv:B.wm.map((w,i)=>w+B.inv[i]*sur/B.delta)}}
+function drawB(bl,nv){
+  const all=[...B.wm,...bl,...nv].map(v=>v*100),mn=Math.min(-20,...all),mx=Math.max(60,...all),st=niceStep(mx-mn,6,[20,25,50,100,200]),lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st,yt=[];for(let v=lo;v<=hi;v+=st)yt.push(v);
+  const P=plot($('cvB'),{x:[0,4],y:[lo,hi],xt:[.5,1.5,2.5,3.5],yt,xf:v=>B.short[v-.5],yf:v=>v+'%',yl:'weight in the portfolio',zero:0,mb:26,ml:46}),{c,sx,sy,T}=P;
+  const gw=sx(1)-sx(0),bw=Math.min(20,gw*.24);
+  for(let i=0;i<4;i++){const cx=sx(i+.5),x0=cx-bw*1.5-2;bar(c,x0,sy(0),sy(B.wm[i]*100),bw,T.axis);bar(c,x0+bw+2,sy(0),sy(bl[i]*100),bw,T.s1);bar(c,x0+2*bw+4,sy(0),sy(nv[i]*100),bw,T.s2);
+    const v=bl[i]*100,y=sy(v)+(v>=0?-7:8);txt(c,Math.round(v)+'%',x0+bw*1.5+2,y,'center','middle',T.ink)}
+}
+function updB(){const r=bCalc();$('o_bq').textContent=sgn(S.bq,1)+'% a year';$('o_bc').textContent=S.bc+'%';
+  $('bPi').textContent=sgn(B.pPi*100,1)+'%';$('bSur').textContent=sgn(r.sur*100,1)+'%';const t=Math.round(Math.abs(r.tilt)*100);$('bTilt').textContent=t===0?'none':(r.tilt>0?'+':'−')+t+'% Europe, '+(r.tilt>0?'−':'+')+t+'% US';
+  const from=bShown||{bl:r.bl,nv:r.nv};bShown={bl:r.bl,nv:r.nv};tween('b',0,1,260,u=>drawB(from.bl.map((v,i)=>v+(r.bl[i]-v)*u),from.nv.map((v,i)=>v+(r.nv[i]-v)*u)))}
+
+/* ---------- 6 shrinkage ---------- */
+const SN=30,SV=(()=>{const v=[];for(let i=0;i<SN;i++)v.push((.12+.24*i/(SN-1))**2);const m=v.reduce((a,b)=>a+b)/SN;return{v:v.map(x=>x/m),mean:m,best:100*Math.sqrt(1/v.reduce((a,b)=>a+1/b,0))}})();let sh=null,sShown=null;
+function sSample(){const N=SN,T=S.st,r=rng(S.ss*104729+T),X=[];for(let t=0;t<T;t++){const row=new Float64Array(N);for(let i=0;i<N;i++)row[i]=Math.sqrt(SV.v[i])*gauss(r);X.push(row)}
+  const Sm=Array.from({length:N},()=>new Float64Array(N));for(const x of X)for(let i=0;i<N;i++){const xi=x[i],ri=Sm[i];for(let j=0;j<=i;j++)ri[j]+=xi*x[j]}
+  for(let i=0;i<N;i++)for(let j=0;j<=i;j++){Sm[i][j]/=T;Sm[j][i]=Sm[i][j]}
+  let m=0;for(let i=0;i<N;i++)m+=Sm[i][i];m/=N;let d2=0,f2=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=Sm[i][j];f2+=v*v;const u=v-(i===j?m:0);d2+=u*u}d2/=N;
+  let b2=0;for(const x of X){let xx=0,xSx=0;for(let i=0;i<N;i++){xx+=x[i]*x[i];let s=0;const ri=Sm[i];for(let j=0;j<N;j++)s+=ri[j]*x[j];xSx+=x[i]*s}b2+=xx*xx-2*xSx+f2}
+  b2=Math.min(b2/(T*T)/N,d2);const{val,vec}=jacobi(Sm.map(r=>Array.from(r))),idx=val.map((_,i)=>i).sort((a,b)=>val[b]-val[a]);
+  const V=idx.map(i=>vec.map(r=>r[i]));sh={lam:idx.map(i=>val[i]),V,q:V.map(v=>v.reduce((a,b)=>a+b,0)),m,lw:b2/d2}}
+function sMinVar(d){const u=new Float64Array(SN);for(let i=0;i<SN;i++){const f=sh.q[i]/((1-d)*sh.lam[i]+d*sh.m),vi=sh.V[i];for(let k=0;k<SN;k++)u[k]+=vi[k]*f}let s=0,real=0;for(let k=0;k<SN;k++)s+=u[k];for(let k=0;k<SN;k++){const w=u[k]/s;real+=SV.v[k]*w*w}return{exp:100*Math.sqrt(SV.mean/s),real:100*Math.sqrt(SV.mean*real)}}
+function drawS(d){
+  const ym=Math.ceil(sh.lam[0]+.2),ys=ym>6?2:1,yt=[];for(let v=0;v<=ym;v+=ys)yt.push(v);
+  const P=plot($('cvS'),{x:[0,SN+1],y:[0,ym],xt:[1,10,20,30],yt,xl:'eigenvalues, largest to smallest',yl:'variance along each direction (average = 1)'}),{c,sx,sy,T}=P;
+  path(c,SV.v.map((_,i)=>[sx(i+1),sy(SV.v[SN-1-i])]),T.ink,1.5,[5,4]);
+  for(let i=0;i<SN;i++)dot(c,sx(i+1),sy(sh.lam[i]),3.5,T.s2,T.card);
+  for(let i=0;i<SN;i++)dot(c,sx(i+1),sy((1-d)*sh.lam[i]+d*sh.m),3.5,T.s1,T.card);
+}
+function updS(newSample,keep){
+  if(newSample){sSample();if(!keep){S.sd=Math.round(sh.lw*100);$('sd').value=S.sd}}
+  const d=S.sd/100;$('o_st').textContent=S.st+' for 30 assets';$('o_sd').textContent=S.sd+'%';$('sLWv').textContent=Math.round(sh.lw*100)+'%';
+  const l0=(1-d)*sh.lam[0]+d*sh.m,l1=(1-d)*sh.lam[SN-1]+d*sh.m;$('sCond').textContent=Math.round(sh.lam[0]/sh.lam[SN-1])+' → '+(l0/l1).toFixed(1)+' (truth 9)';
+  const a=sMinVar(0),b=sMinVar(d);$('sSam').textContent='expects '+a.exp.toFixed(1)+'%, has '+a.real.toFixed(1)+'%';$('sShr').textContent='expects '+b.exp.toFixed(1)+'%, has '+b.real.toFixed(1)+'%';$('sBest').textContent=SV.best.toFixed(1)+'%';
+  const from=newSample||sShown===null?d:sShown;sShown=d;tween('s',from,d,newSample?0:220,v=>drawS(v))}
+
+/* ---------- 7 cvar ---------- */
+const CN=6000;let cA,cB,cCurve=null,cCurveA=null,cDisp=null;
+function cInit(){const r=rng(424242);cA=new Float32Array(CN);cB=new Float32Array(CN);for(let i=0;i<CN;i++){cA[i]=.6+4*gauss(r);cB[i]=r()<.05?-12+5*gauss(r):1.263+2.594*gauss(r)}
+  for(const a of[cA,cB]){let m=0,q=0;for(const v of a)m+=v;m/=CN;for(const v of a)q+=(v-m)*(v-m);const sd=Math.sqrt(q/CN);for(let i=0;i<CN;i++)a[i]=.6+4*(a[i]-m)/sd}}
+function cStats(w,al){const x=new Float32Array(CN);let s=0,s2=0;for(let i=0;i<CN;i++){const v=(1-w)*cA[i]+w*cB[i];x[i]=v;s+=v;s2+=v*v}x.sort();const k=Math.max(1,Math.round(CN*(1-al)));let t=0;for(let i=0;i<k;i++)t+=x[i];const mean=s/CN;return{x,vol:Math.sqrt(s2/CN-mean*mean),vr:-x[k-1],cv:-t/k}}
+function cHist(x){const h=new Float32Array(36);for(let i=0;i<CN;i++){const b=Math.floor(x[i]+22);if(b>=0&&b<36)h[b]++}for(let b=0;b<36;b++)h[b]=h[b]/CN*100;return h}
+function drawC(D){
+  const P=plot($('cvC'),{x:[-22,14],y:[0,16],xt:[-20,-10,0,10],yt:[0,5,10,15],xf:v=>sgn(v,0)+'%',yf:v=>v+'%',xl:'return in a month',yl:'share of months'}),{c,sx,sy,T}=P,bw=sx(1)-sx(0)-2;
+  const bars=col=>{for(let b=0;b<36;b++)bar(c,sx(b-22)+1,sy(0),sy(Math.min(D.h[b],16)),bw,col)};bars(T.s1);
+  const xv=sx(-D.vr),xc=sx(-D.cv);c.save();c.beginPath();c.rect(P.L,P.Tp,xv-P.L,P.h-P.Tp-P.B);c.clip();c.clearRect(P.L,P.Tp,xv-P.L,P.h-P.Tp-P.B-1);
+  c.strokeStyle=T.grid;c.lineWidth=1;for(const t of [5,10,15]){const y=Math.round(sy(t))+.5;c.beginPath();c.moveTo(P.L,y);c.lineTo(xv,y);c.stroke()}bars(T.s2);c.restore();
+  path(c,[[xv,P.Tp+14],[xv,P.h-P.B]],T.ink,1.5);path(c,[[xc,P.Tp+30],[xc,P.h-P.B]],T.ink,1.5,[4,3]);
+  txt(c,'VaR '+D.vr.toFixed(1)+'%',xv-5,P.Tp+8,'right','middle',T.ink);txt(c,'CVaR '+D.cv.toFixed(1)+'%',xc-5,P.Tp+24,'right','middle',T.ink);
+}
+function drawC2(){
+  const al=S.ca/100,ym0=Math.max(...cCurve.map(p=>p.cv)),ys=niceStep(ym0,5,[1,2,4,5,10]),ym=Math.ceil(ym0/ys)*ys,yt=[];for(let v=0;v<=ym;v+=ys)yt.push(v);
+  const P=plot($('cvC2'),{x:[0,100],y:[0,ym],xt:[0,25,50,75,100],yt,xf:v=>v+'%',yf:v=>v+'%',xl:'share in the crash-prone asset',yl:'loss or volatility, a month'}),{c,sx,sy,T}=P;
+  path(c,[[sx(S.cw),P.Tp],[sx(S.cw),P.h-P.B]],T.axis,1.5,[4,3]);
+  path(c,cCurve.map(p=>[sx(p.w*100),sy(p.vol)]),T.s1,2);path(c,cCurve.map(p=>[sx(p.w*100),sy(p.cv)]),T.s2,2);
+  const mvp=cCurve.reduce((a,b)=>b.vol<a.vol?b:a),mc=cCurve.reduce((a,b)=>b.cv<a.cv?b:a);ringDot(c,sx(mvp.w*100),sy(mvp.vol),5,T.ink,T.card);ringDot(c,sx(mc.w*100),sy(mc.cv),5,T.ink,T.card);
+  const last=cCurve[cCurve.length-1];txt(c,'CVaR',sx(100)-4,sy(last.cv)-9,'right','middle',T.tick);txt(c,'volatility',sx(100)-4,sy(last.vol)-9,'right','middle',T.tick);
+  $('cMinV').textContent=Math.round(mvp.w*100)+'% crash-prone';$('cMinC').textContent=Math.round(mc.w*100)+'% crash-prone';
+}
+function updC(){
+  const al=S.ca/100,w=S.cw/100;$('o_cw').textContent=S.cw+'%';$('o_ca').textContent=S.ca.toFixed(1)+'%';
+  if(cCurveA!==al){cCurve=[];for(let i=0;i<=50;i++){const s=cStats(i/50,al);cCurve.push({w:i/50,vol:s.vol,cv:s.cv})}cCurveA=al}
+  const s=cStats(w,al),tgt={h:cHist(s.x),vr:s.vr,cv:s.cv},from=cDisp||tgt;
+  $('cVol').textContent=s.vol.toFixed(1)+'% a month';$('cVar').textContent=s.vr.toFixed(1)+'%';$('cCvar').textContent=s.cv.toFixed(1)+'%';drawC2();
+  tween('c',0,1,200,u=>{cDisp={h:tgt.h.map((v,i)=>from.h[i]+(v-from.h[i])*u),vr:from.vr+(tgt.vr-from.vr)*u,cv:from.cv+(tgt.cv-from.cv)*u};drawC(cDisp)})}
+
+/* ---------- 8 risk parity ---------- */
+function rCalc(){const v=[S.r1,S.r2,S.r3].map(x=>x/100),rho=S.rc/100,Sg=v.map((a,i)=>v.map((b,j)=>i===j?a*a:rho*a*b));
+  const info=w=>{const sw=mv(Sg,w),q=dotv(w,sw);return{w,vol:Math.sqrt(q),rc:w.map((x,i)=>x*sw[i]/q)}};
+  const cand=[],u=solve(Sg,[1,1,1]),su=u[0]+u[1]+u[2];if(u.every(x=>x/su>=0))cand.push(u.map(x=>x/su));
+  for(const[i,j]of[[0,1],[0,2],[1,2]]){const den=Sg[i][i]+Sg[j][j]-2*Sg[i][j],wi=den>1e-12?(Sg[j][j]-Sg[i][j])/den:.5;if(wi>=0&&wi<=1){const w=[0,0,0];w[i]=wi;w[j]=1-wi;cand.push(w)}}
+  for(let i=0;i<3;i++){const w=[0,0,0];w[i]=1;cand.push(w)}
+  let best=cand[0],bv=1e9;for(const w of cand){const q=dotv(w,mv(Sg,w));if(q<bv){bv=q;best=w}}
+  let w=v.map(x=>1/x),s=w[0]+w[1]+w[2];w=w.map(x=>x/s);for(let it=0;it<200;it++){const r=info(w).rc;w=w.map((x,i)=>x*Math.sqrt((1/3)/Math.max(r[i],1e-9)));s=w[0]+w[1]+w[2];w=w.map(x=>x/s)}
+  return[info([1/3,1/3,1/3]),info(best),info(w)]}
+function updR(){
+  $('o_r1').textContent=S.r1+'%';$('o_r2').textContent=S.r2+'%';$('o_r3').textContent=S.r3+'%';$('o_rc').textContent=(S.rc/100).toFixed(2);
+  const box=$('rp'),names=['Equal money, 1/N','Lowest variance','Equal risk'],R=rCalc();
+  if(!box.children.length)box.innerHTML=names.map(n=>`<div><h4>${n}<span></span></h4>`+['Money','Risk'].map(l=>`<div class="row">${l}<div class="bar">${[1,2,3].map(k=>`<b style="--c:var(--s${k})"></b>`).join('')}</div></div>`).join('')+'</div>').join('');
+  R.forEach((r,i)=>{const el=box.children[i];el.querySelector('h4 span').textContent='volatility '+(r.vol*100).toFixed(1)+'%';
+    [r.w,r.rc].forEach((arr,j)=>{el.querySelectorAll('.bar')[j].querySelectorAll('b').forEach((b,k)=>{const p=arr[k]*100;b.style.flexGrow=Math.max(p,.001);b.textContent=p>=9?Math.round(p)+'%':'';b.title=Math.round(p)+'%'})})})}
+
+/* ---------- 9 drawdown ---------- */
+const DN=1500;let dR=null,dRes=null;
+function dPath(){const r=rng(S.ds*65537+3);dR=new Float32Array(DN);let stress=false;for(let t=0;t<DN;t++){if(stress){if(r()<1/45)stress=false}else if(r()<1/260)stress=true;const mu=(stress?-1.0:.38)/252,sd=(stress?.85:.34)/Math.sqrt(252);dR[t]=Math.max(-.5,mu+sd*gauss(r))}}
+function dRun(){const D=S.dd/100,b=S.db/100,bh=new Float32Array(DN+1),ct=new Float32Array(DN+1),fl=new Float32Array(DN+1),ex=new Float32Array(DN+1);let W=100,M=100,H=100,HM=100,mC=0,mH=0,se=0;bh[0]=ct[0]=100;
+  for(let t=0;t<DN;t++){const d=1-W/M,e=b*Math.max(0,(D-d)/(D*(1-d)));ex[t]=e;fl[t]=(1-D)*M;se+=e;W*=Math.max(.01,1+e*dR[t]);if(W>M)M=W;H*=Math.max(.01,1+b*dR[t]);if(H>HM)HM=H;mC=Math.max(mC,1-W/M);mH=Math.max(mH,1-H/HM);ct[t+1]=W;bh[t+1]=H}
+  ex[DN]=ex[DN-1];fl[DN]=(1-D)*M;dRes={bh,ct,fl,ex,mC,mH,avg:se/DN}}
+function drawD(n){
+  n=Math.round(n??DN);const R=dRes;let lo=1e9,hi=0;for(let t=0;t<=DN;t+=3){lo=Math.min(lo,R.bh[t],R.ct[t],R.fl[t]);hi=Math.max(hi,R.bh[t],R.ct[t])}
+  const y0=Math.log10(lo/1.15),y1=Math.log10(hi*1.15);let yt=[];for(let k=-8;k<=10;k++){const v=Math.log10(100*2**k);if(v>=y0&&v<=y1)yt.push(v)}if(yt.length>6)yt=yt.filter((_,i)=>i%2===(yt.length%2?0:1));
+  const lab=v=>{const x=10**v;return x>=1000?+(x/1000).toFixed(1)+'k':x>=10?String(Math.round(x)):x.toFixed(1)};
+  const P=plot($('cvD'),{x:[0,DN],y:[y0,y1],xt:[0,252,504,756,1008,1260],xf:v=>String(v/252),yt,yf:lab,xl:'years',yl:'account value, start = 100',ml:44}),{c,sx,sy,T}=P;
+  const line=(a,col,lw)=>{const pts=[];for(let t=0;t<=n;t+=2)pts.push([sx(t),sy(Math.log10(a[t]))]);path(c,pts,col,lw)};P.clip();line(R.fl,T.axis,1.5);line(R.bh,T.s2,2);line(R.ct,T.s1,2);c.restore();
+  const b=S.db,top=Math.max(100,b),P2=plot($('cvD2'),{x:[0,DN],y:[0,top],xt:[0,252,504,756,1008,1260],xf:v=>String(v/252),yt:top>100?[0,50,100,top]:[0,50,100],yf:v=>v+'%',xl:'years',yl:'position size under the rule',ml:44}),c2=P2.c;
+  c2.fillStyle=alpha(P2.T.s1,.16);c2.beginPath();c2.moveTo(P2.sx(0),P2.sy(0));const pts=[];for(let t=0;t<=n;t+=2){const x=P2.sx(t),y=P2.sy(R.ex[t]*100);pts.push([x,y]);c2.lineTo(x,y)}c2.lineTo(P2.sx(n),P2.sy(0));c2.fill();path(c2,pts,P2.T.s1,1.5);
+}
+function updD(newPath,animate){
+  if(newPath||!dR)dPath();dRun();$('o_dd').textContent=S.dd+'%';$('o_db').textContent=S.db+'%';const R=dRes;
+  $('dH').textContent='−'+Math.round(R.mH*100)+'%';$('dC').textContent='−'+Math.round(R.mC*100)+'%';$('dFH').textContent=nf(Math.round(R.bh[DN]));$('dFC').textContent=nf(Math.round(R.ct[DN]));$('dAvg').textContent=Math.round(R.avg*100)+'%';
+  if(animate&&!RM.matches){cancelAnimationFrame(raf.d);const t0=performance.now(),f=now=>{const u=Math.min(1,(now-t0)/4200);drawD(u*DN);if(u<1)raf.d=requestAnimationFrame(f)};raf.d=requestAnimationFrame(f)}else{cancelAnimationFrame(raf.d);drawD()}}
+
+/* ---------- wiring ---------- */
+const G={f:updF,k:updK,m:updM,e:eReset,b:updB,c:updC,r:updR,d:()=>updD(false,false)};
+function redrawAll(){drawF();drawK();drawG();drawM(mShown??1);if(eW)drawE(eW);drawE2();if(bShown)drawB(bShown.bl,bShown.nv);if(sh)drawS(S.sd/100);if(cDisp)drawC(cDisp);if(cCurve)drawC2();if(dRes)drawD()}
+function start(data){
+  const had=typeof data?.sd==='number';for(const k in S)if(typeof data?.[k]==='number'&&isFinite(data[k]))S[k]=data[k];
+  renderPapers();typeset();cInit();
+  document.querySelectorAll('input[type=range]').forEach(el=>{el.value=S[el.id];el.addEventListener('input',()=>{S[el.id]=+el.value;if(el.id==='st')updS(true);else if(el.id==='sd')updS(false);else G[el.dataset.g]()})});
+  updF();updK();updM();eReset();updB();updS(true,had);updC();updR();updD(true,false);
+  $('fPlay').onclick=()=>{const w0=S.fw;tween('f',0,1,4200,u=>{const w=u<.45?u/.45*100:u<.55?100:100+(w0-100)*(u-.55)/.45;drawF(w)})};
+  $('kHalf').onclick=()=>kSet(.5);$('kFull').onclick=()=>kSet(1);$('kDbl').onclick=()=>kSet(2);
+  $('kRun').onclick=()=>{S.ks++;updK();if(!RM.matches){const t0=performance.now(),f=now=>{const u=Math.min(1,(now-t0)/2600);drawK(u*KT);if(u<1)raf.k=requestAnimationFrame(f)};cancelAnimationFrame(raf.k);raf.k=requestAnimationFrame(f)}};
+  $('eOne').onclick=()=>{eStop();eStep(true)};
+  $('eAuto').onclick=()=>{if(eTimer){eStop();return}$('eAuto').setAttribute('aria-pressed','true');$('eAuto').textContent='Stop';eTimer=setInterval(()=>{eStep(true);if(eSh.length>=400)eStop()},480)};
+  $('sLW').onclick=()=>{S.sd=Math.round(sh.lw*100);$('sd').value=S.sd;updS(false)};$('sNew').onclick=()=>{S.ss++;updS(true)};
+  $('dPlay').onclick=()=>updD(false,true);$('dNew').onclick=()=>{S.ds++;updD(true,true)};
+  let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redrawAll,120)});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redrawAll);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
